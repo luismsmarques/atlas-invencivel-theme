@@ -5,6 +5,19 @@ All notable changes to the Atlas Invencível WordPress theme will be documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-14
+
+### Added
+- Página inicial nova, direção "Cartografia" (clara), virada para PME: abertura com o mapa da rota, números, quatro paragens (conversa, diagnóstico, proposta, entrega), perguntas frequentes, quem está por trás e contacto. Bilingue PT/EN via `atlas_t()`.
+- `assets/css/home.css` e `assets/js/home.js`, carregados só na página inicial.
+- Pedido de diagnóstico gratuito em modo manual (`inc/diagnostic.php`): envia o site e o email do visitante para o email de contacto do tema, com nonce, campo-armadilha e limite de 3 pedidos por hora por IP. Funciona com e sem JavaScript.
+- Capturas dos três casos de clientes em `assets/images/cases/`.
+- Linha legal no rodapé (nome da empresa, NIF e morada), configurável pela opção `atlas_footer_legal`.
+
+### Changed
+- Na página inicial, o cabeçalho e o rodapé passam a claros através dos tokens redefinidos em `body.home`. As restantes páginas mantêm o tema escuro.
+- A página inicial deixou de listar os serviços e projetos a partir dos tipos de conteúdo; os casos de clientes estão definidos em `front-page.php`.
+
 ## [1.0.0] - 2025-01-27
 
 ### Added

@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define theme constants
-define( 'ATLAS_THEME_VERSION', '2.1.0' );
+define( 'ATLAS_THEME_VERSION', '2.2.0' );
 define( 'ATLAS_THEME_DIR', get_template_directory() );
 define( 'ATLAS_THEME_URI', get_template_directory_uri() );
 define( 'ATLAS_THEME_INC', ATLAS_THEME_DIR . '/inc' );
@@ -29,6 +29,7 @@ require_once ATLAS_THEME_INC . '/custom-post-types.php';
 require_once ATLAS_THEME_INC . '/template-functions.php';
 require_once ATLAS_THEME_INC . '/options-page.php';
 require_once ATLAS_THEME_INC . '/shortpixel-optimization.php';
+require_once ATLAS_THEME_INC . '/diagnostic.php';
 
 /**
  * Theme Setup
@@ -251,6 +252,6 @@ function atlas_theme_favicons() {
     echo '<link rel="icon" type="image/png" sizes="32x32" href="' . esc_url( home_url( '/favicon-32x32.png' ) ) . '">' . "\n";
     echo '<link rel="icon" type="image/png" sizes="16x16" href="' . esc_url( home_url( '/favicon-16x16.png' ) ) . '">' . "\n";
     echo '<link rel="manifest" href="' . esc_url( home_url( '/site.webmanifest' ) ) . '">' . "\n";
-    echo '<meta name="theme-color" content="#0A0E17">' . "\n";
+    echo '<meta name="theme-color" content="' . ( is_front_page() ? '#F2EEE4' : '#0A0E17' ) . '">' . "\n";
 }
 add_action( 'wp_head', 'atlas_theme_favicons', 2 );

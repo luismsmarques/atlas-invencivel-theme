@@ -2,7 +2,7 @@
 Theme Name: Atlas Invencível
 Description: Engineering & product studio portfolio theme. Dark "terminal/engineering" aesthetic with Space Grotesk + IBM Plex type, built on Custom Post Types and an easy options page. Implements the Atlas Invencível 2026 design system.
 Author: Luis Marques
-Version: 2.1.0
+Version: 2.2.0
 Requires at least: 6.4
 Tested up to: 6.5
 Requires PHP: 7.4
@@ -457,6 +457,12 @@ p {
 .footer-social a:hover { color: var(--ai-accent); }
 
 .footer-tagline { color: var(--ai-text-faint); }
+
+.footer-legal {
+    flex-basis: 100%;
+    color: var(--ai-text-faint);
+    letter-spacing: .02em;
+}
 
 /* =========================================================
    RESPONSIVE — base shell
