@@ -32,7 +32,7 @@ if ( $atlas_privacy === atlas_home_url( '/' ) ) {
 
 $atlas_img        = get_template_directory_uri() . '/assets/images';
 $atlas_live       = function_exists( 'atlas_analise_enabled' ) && atlas_analise_enabled();
-$atlas_leme_url   = get_option( 'atlas_leme_url', '' );
+$atlas_leme_url   = get_option( 'atlas_leme_url', 'https://leme.base44.app/' );
 $atlas_blog_url   = get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_for_posts' ) ) : '';
 $atlas_diag_state = isset( $_GET['diagnostico'] ) ? sanitize_key( wp_unslash( $_GET['diagnostico'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
@@ -123,12 +123,33 @@ $atlas_steps = array(
     ),
 );
 
+// Projetos próprios: nome, endereço, captura, texto e ligações extra.
 $atlas_own = array(
-    array( 'Loja dos Patudos', 'lojadospatudos.com', 'loja-dos-patudos.jpg', atlas_t( 'Prendas com a foto do animal. Prova: uma loja com estúdio de personalização e produção automática.', 'Gifts with your pet\'s photo. Proof: a store with a personalisation studio and automated production.' ) ),
-    array( 'Desejos Personalizados', 'desejos-personalizados.pt', 'desejos-personalizados.jpg', atlas_t( 'Prendas com as fotos da família. Prova: a mesma tecnologia a servir duas marcas diferentes.', 'Gifts with family photos. Proof: the same technology serving two different brands.' ) ),
-    array( atlas_t( 'Super Portistas e É Golo', 'Super Portistas and É Golo' ), 'superportistas.pt', 'super-portistas.jpg', atlas_t( 'Sites e app de futebol. Prova: muito tráfego e conteúdo publicado automaticamente todos os dias.', 'Football sites and app. Proof: heavy traffic and content published automatically every day.' ) ),
+    array( 'Loja dos Patudos', 'lojadospatudos.com', 'loja-dos-patudos.jpg', atlas_t( 'Prendas com a foto do animal. Prova: um estúdio onde o cliente vê o produto antes de comprar, produção automática e uma operação gerida com agentes de IA.', 'Gifts with your pet\'s photo. Proof: a studio where the customer sees the product before buying, automated production and an operation run with AI agents.' ), array() ),
+    array( 'Desejos Personalizados', 'desejos-personalizados.pt', 'desejos-personalizados.jpg', atlas_t( 'Prendas com as fotos da família. Prova: uma loja migrada de plataforma sem parar de vender, com a mesma tecnologia a servir duas marcas.', 'Gifts with family photos. Proof: a store migrated between platforms without stopping sales, with the same technology serving two brands.' ), array() ),
+    array(
+        'Super Portistas',
+        'superportistas.pt',
+        'super-portistas.jpg',
+        atlas_t( 'Site e app de adeptos. Prova: conteúdo publicado automaticamente com IA, um WordPress que aguenta os dias de jogo e uma app nas duas lojas.', 'Fan site and app. Proof: content published automatically with AI, a WordPress that holds up on match days and an app in both stores.' ),
+        array(
+            array( 'App Store', 'https://apps.apple.com/pt/app/super-portistas-adeptos/id6819623796' ),
+            array( 'Google Play', 'https://play.google.com/store/apps/details?id=pt.superportistas.app' ),
+        ),
+    ),
+    array( 'É Golo', 'egolo.pt', 'e-golo.jpg', atlas_t( 'Futebol português ao minuto. Prova: dados em tempo real, cartões para redes sociais gerados sozinhos e o mesmo motor a servir vários sites.', 'Portuguese football by the minute. Proof: real-time data, social cards generated on their own and the same engine serving several sites.' ), array() ),
 );
-$atlas_also = array( 'Lotarias.pt', 'How To Invest', 'ReadyCV', 'ToS Summarizer', 'VibeSell' );
+
+// «Também construímos»: nome, endereço e logótipo (em assets/images/logos; vazio mostra a inicial).
+$atlas_also = array(
+    array( 'Lotarias.pt', 'https://lotarias.pt/', 'lotarias.png' ),
+    array( 'How To Invest', 'https://howtoinvest.pro/', 'how-to-invest.png' ),
+    array( 'ReadyCV', 'https://readycv.pro/', 'readycv.png' ),
+    array( 'DoxKit', 'https://doxkit.net/', 'doxkit.png' ),
+    array( 'ToS Summarizer', 'https://tos.atlasinvencivel.pt/', 'tos-summarizer.svg' ),
+    array( 'VibeSell', 'https://vibesell.atlasinvencivel.pt/', '' ),
+    array( 'Photo Creator', get_option( 'atlas_photo_creator_url', '' ), '' ),
+);
 
 $atlas_faq = array(
     array( atlas_t( 'Quanto custa?', 'How much does it cost?' ), atlas_t( 'Depende do problema, por isso não temos tabela. Depois da primeira conversa recebe uma proposta com preço fechado, que não muda a meio.', 'It depends on the problem, so we have no price list. After the first conversation you get a proposal with a fixed price that does not change midway.' ) ),
@@ -176,7 +197,7 @@ $atlas_frame = static function ( $url, $file, $alt, $class = '' ) use ( $atlas_i
                         <input id="ah-hero-site" type="text" name="site" inputmode="url" autocomplete="url" placeholder="<?php echo esc_attr( atlas_t( 'oseusite.pt', 'yoursite.com' ) ); ?>" required>
                         <button type="submit"><?php atlas_te( 'Analisar grátis', 'Analyse for free' ); ?></button>
                     </form>
-                    <p class="ah-hint"><?php atlas_te( 'Já tem site? Nota e três problemas em um minuto, lista completa por email.', 'Already have a website? A grade and three problems in a minute, full list by email.' ); ?></p>
+                    <p class="ah-hint"><?php atlas_te( 'Já tem site? Saúde técnica e problemas mais graves em um minuto, lista completa por email.', 'Already have a website? Technical health and the most serious problems in a minute, full list by email.' ); ?></p>
                 <?php else : ?>
                     <a class="ah-btn ah-btn-line ah-btn-block" href="#analise"><?php atlas_te( 'Pedir análise gratuita do meu site', 'Request a free analysis of my website' ); ?></a>
                     <p class="ah-hint"><?php atlas_te( 'Já tem site? Dizemos-lhe em 24 horas o que está a falhar.', 'Already have a website? We tell you within 24 hours what is failing.' ); ?></p>
@@ -269,9 +290,9 @@ $atlas_frame = static function ( $url, $file, $alt, $class = '' ) use ( $atlas_i
                 </form>
                 <p class="ah-form-status" role="status" aria-live="polite" data-atlas-status></p>
                 <ul class="ah-when">
-                    <li><span><?php atlas_te( 'no momento', 'right away' ); ?></span><?php atlas_te( 'A nota geral e os três problemas mais graves, em português claro.', 'The overall grade and the three most serious problems, in plain language.' ); ?></li>
+                    <li><span><?php atlas_te( 'no momento', 'right away' ); ?></span><?php atlas_te( 'A saúde técnica do site, a velocidade no telemóvel e os problemas mais graves, em português claro.', 'The technical health of the site, its speed on mobile and the most serious problems, in plain language.' ); ?></li>
                     <li><span><?php atlas_te( 'por email', 'by email' ); ?></span><?php atlas_te( 'A lista completa, com todos os pontos e como corrigir cada um.', 'The full list, with every point and how to fix each one.' ); ?></li>
-                    <li><span><?php atlas_te( 'em 24 h', 'within 24 h' ); ?></span><?php atlas_te( 'Uma nota escrita por nós com o que faríamos primeiro no seu caso.', 'A note written by us with what we would do first in your case.' ); ?></li>
+                    <li><span><?php atlas_te( 'em 24 h', 'within 24 h' ); ?></span><?php atlas_te( 'Uma nota escrita por nós sobre o que a máquina não mede: se o conteúdo convence e se aparece no Google.', 'A note written by us on what the machine does not measure: whether the content convinces and whether you show up on Google.' ); ?></li>
                 </ul>
             <?php else : ?>
                 <h2><?php atlas_te( 'Peça uma análise gratuita ao seu site.', 'Request a free analysis of your website.' ); ?></h2>
@@ -307,7 +328,13 @@ $atlas_frame = static function ( $url, $file, $alt, $class = '' ) use ( $atlas_i
 
         <div class="ah-result" data-atlas-result>
             <div class="ah-result-top"><span class="ah-mono" data-r-domain>restauranteexemplo.pt</span><span data-r-tag><?php atlas_te( 'Exemplo', 'Example' ); ?></span></div>
+            <p class="ah-kind"><?php atlas_te( 'Saúde técnica', 'Technical health' ); ?></p>
             <div class="ah-grade"><strong data-r-grade>C</strong><span class="ah-mono" data-r-score>68 / 100</span></div>
+            <ul class="ah-facts" data-r-facts>
+                <li><span><?php atlas_te( 'Velocidade no telemóvel', 'Speed on mobile' ); ?></span><b class="sev-high">41 / 100</b></li>
+                <li><span><?php atlas_te( 'Páginas lidas', 'Pages read' ); ?></span><b>12</b></li>
+                <li class="ah-facts-note"><?php atlas_te( 'Não medido aqui: qualidade do conteúdo e visibilidade no Google.', 'Not measured here: content quality and visibility on Google.' ); ?></li>
+            </ul>
             <div data-r-list>
                 <div class="ah-prob"><em class="sev-high"><?php atlas_te( 'Grave', 'Serious' ); ?></em><strong><?php atlas_te( 'Abre devagar no telemóvel', 'Slow to open on mobile' ); ?></strong><span><?php atlas_te( 'Mais de metade das visitas chega por telemóvel.', 'More than half of visits come from mobile.' ); ?></span></div>
                 <div class="ah-prob"><em class="sev-high"><?php atlas_te( 'Grave', 'Serious' ); ?></em><strong><?php atlas_te( 'O Google não percebe o que vende', 'Google cannot tell what you sell' ); ?></strong><span><?php atlas_te( 'Faltam títulos e descrições em várias páginas.', 'Titles and descriptions are missing on several pages.' ); ?></span></div>
@@ -329,26 +356,47 @@ $atlas_frame = static function ( $url, $file, $alt, $class = '' ) use ( $atlas_i
     <div class="ah-w">
         <h2><?php atlas_te( 'Também gerimos os nossos próprios negócios.', 'We also run our own businesses.' ); ?></h2>
         <p class="ah-lead"><?php atlas_te( 'Sabemos o que é ter um negócio online a correr todos os dias, porque temos os nossos.', 'We know what it takes to keep an online business running every day, because we have our own.' ); ?></p>
-        <div class="ah-g3">
+        <div class="ah-g2">
             <?php foreach ( $atlas_own as $o ) : ?>
                 <div>
-                    <?php $atlas_frame( $o[1], $o[2], $o[0] ); ?>
+                    <a href="<?php echo esc_url( 'https://' . $o[1] . '/' ); ?>" rel="noopener"><?php $atlas_frame( $o[1], $o[2], $o[0] ); ?></a>
                     <h3 class="ah-h3"><?php echo esc_html( $o[0] ); ?></h3>
                     <p><?php echo esc_html( $o[3] ); ?></p>
+                    <?php if ( $o[4] ) : ?>
+                        <p class="ah-own-links">
+                            <?php foreach ( $o[4] as $l ) : ?>
+                                <a href="<?php echo esc_url( $l[1] ); ?>" rel="noopener"><?php echo esc_html( $l[0] ); ?> &rarr;</a>
+                            <?php endforeach; ?>
+                        </p>
+                    <?php endif; ?>
                 </div>
             <?php endforeach; ?>
         </div>
 
         <div class="ah-leme" id="leme">
+            <div>
             <p class="ah-kind"><?php atlas_te( 'Produto da Atlas · gratuito', 'An Atlas product · free' ); ?></p>
             <h3>Leme</h3>
             <p><?php atlas_te( 'A nossa app de marketing para PME: ideias, textos e imagens para as suas publicações, a partir do seu negócio. Para quem ainda não precisa de nos contratar.', 'Our marketing app for small businesses: ideas, copy and images for your posts, based on your business. For those who do not need to hire us yet.' ); ?></p>
             <?php if ( $atlas_leme_url ) : ?>
                 <a class="ah-btn ah-btn-line" href="<?php echo esc_url( $atlas_leme_url ); ?>" rel="noopener"><?php atlas_te( 'Experimentar o Leme grátis', 'Try Leme for free' ); ?> &rarr;</a>
             <?php endif; ?>
+            </div>
+            <?php $atlas_frame( 'leme.base44.app', 'leme.jpg', 'Leme' ); ?>
         </div>
 
-        <p class="ah-also"><span><?php atlas_te( 'Também construímos', 'We also built' ); ?></span><?php foreach ( $atlas_also as $name ) : ?><b><?php echo esc_html( $name ); ?></b><?php endforeach; ?></p>
+        <p class="ah-also"><span><?php atlas_te( 'Também construímos', 'We also built' ); ?></span><?php
+        foreach ( $atlas_also as $al ) :
+            $atlas_logo = $al[2]
+                ? '<img src="' . esc_url( $atlas_img . '/logos/' . $al[2] ) . '" alt="" width="28" height="28" loading="lazy">'
+                : '<i aria-hidden="true">' . esc_html( mb_substr( $al[0], 0, 1 ) ) . '</i>';
+            if ( $al[1] ) {
+                printf( '<a href="%s" rel="noopener">%s%s</a>', esc_url( $al[1] ), $atlas_logo, esc_html( $al[0] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+            } else {
+                printf( '<b>%s%s</b>', $atlas_logo, esc_html( $al[0] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+            }
+        endforeach;
+        ?></p>
     </div>
 </section>
 

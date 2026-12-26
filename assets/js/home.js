@@ -17,14 +17,16 @@
         erro: 'We could not finish it. Try again or write to us directly.', falhou: 'We could not read that website. Check the address.',
         done: 'Done. This is how your website is doing.', yours: 'Your website', more: ' more points in the full list.', none: 'No problems found in what we checked.',
         mailOk: 'Sent. Check your inbox.', mailErr: 'We could not send it. Check the email address.',
-        okManual: 'Request received. We will reply within 24 hours.', dadosManual: 'Check the website address and the email.'
+        okManual: 'Request received. We will reply within 24 hours.', dadosManual: 'Check the website address and the email.',
+        mobile: 'Speed on mobile', pages: 'Pages read', partial: 'We could only read a few pages of this site, so this analysis is partial.', unmeasured: 'Not measured here: ', note24: 'That is what our note within 24 hours covers.', noSerious: 'We found no serious problems. The points below are improvements.'
     } : {
         sending: 'A enviar…', queued: 'Na fila…', running: 'A analisar o seu site. Demora cerca de um minuto.',
         dados: 'Confirme o endereço do site.', limite: 'Demasiados pedidos. Tente daqui a uma hora ou escreva-nos diretamente.',
         erro: 'Não foi possível terminar. Tente de novo ou escreva-nos diretamente.', falhou: 'Não conseguimos ler esse site. Confirme o endereço.',
         done: 'Pronto. É assim que está o seu site.', yours: 'O seu site', more: ' pontos a mais na lista completa.', none: 'Não encontrámos problemas no que verificámos.',
         mailOk: 'Enviado. Veja a sua caixa de correio.', mailErr: 'Não foi possível enviar. Confirme o email.',
-        okManual: 'Pedido recebido. Respondemos em 24 horas.', dadosManual: 'Confirme o endereço do site e o email.'
+        okManual: 'Pedido recebido. Respondemos em 24 horas.', dadosManual: 'Confirme o endereço do site e o email.',
+        mobile: 'Velocidade no telemóvel', pages: 'Páginas lidas', partial: 'Só conseguimos ler poucas páginas deste site, por isso esta análise é parcial.', unmeasured: 'Não medido aqui: ', note24: 'É o que vem na nossa nota em 24 horas.', noSerious: 'Não encontrámos problemas graves. Os pontos abaixo são melhorias.'
     };
 
     function post(action, data) {
@@ -66,6 +68,23 @@
                 if (p.detail) { row.appendChild(el('span', '', p.detail)); }
                 list.appendChild(row);
             });
+            var facts = card.querySelector('[data-r-facts]');
+            if (facts) {
+                facts.textContent = '';
+                var fact = function (label, value, cls) {
+                    var li = el('li');
+                    li.appendChild(el('span', '', label));
+                    li.appendChild(el('b', cls || '', value));
+                    facts.appendChild(li);
+                };
+                if (r.mobile !== null && r.mobile !== undefined) {
+                    fact(T.mobile, r.mobile + ' / 100', r.mobile < 50 ? 'sev-high' : (r.mobile < 90 ? 'sev-medium' : ''));
+                }
+                fact(T.pages, String(r.pages));
+                if (r.pages < 5) { facts.appendChild(el('li', 'ah-facts-note', T.partial)); }
+                if (r.unmeasured && r.unmeasured.length) { facts.appendChild(el('li', 'ah-facts-note', T.unmeasured + r.unmeasured.join(', ').toLowerCase() + '. ' + T.note24)); }
+                if (r.total && !r.serious) { facts.appendChild(el('li', 'ah-facts-note', T.noSerious)); }
+            }
             var rest = r.total - r.top.length;
             card.querySelector('[data-r-more]').textContent = r.total ? (rest > 0 ? '+ ' + rest + T.more : '') : T.none;
             card.removeAttribute('data-state');
