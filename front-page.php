@@ -130,7 +130,7 @@ $atlas_steps = array(
 // Projetos próprios: nome, endereço, captura, texto e ligações extra.
 $atlas_own = array(
     array( 'Loja dos Patudos', 'lojadospatudos.com', 'loja-dos-patudos.jpg', atlas_t( 'Prendas com a foto do animal. Prova: um estúdio onde o cliente vê o produto antes de comprar, produção automática e uma operação gerida com agentes de IA.', 'Gifts with your pet\'s photo. Proof: a studio where the customer sees the product before buying, automated production and an operation run with AI agents.' ), array() ),
-    array( 'Desejos Personalizados', 'desejos-personalizados.pt', 'desejos-personalizados.jpg', atlas_t( 'Prendas com as fotos da família. Prova: uma loja migrada de plataforma sem parar de vender, com a mesma tecnologia a servir duas marcas.', 'Gifts with family photos. Proof: a store migrated between platforms without stopping sales, with the same technology serving two brands.' ), array() ),
+    array( 'Desejos Personalizados', 'desejos-personalizados.pt', 'desejos-personalizados.jpg', atlas_t( 'Prendas com as fotos da família. Prova: uma marca que vendia só pelo Facebook relançada em loja própria, com a mesma tecnologia a servir duas marcas.', 'Gifts with family photos. Proof: a brand that sold only through Facebook relaunched in its own store, with the same technology serving two brands.' ), ( function_exists( 'atlas_case_url' ) && atlas_case_url( 'desejos-personalizados' ) ) ? array( array( atlas_t( 'Ler o caso', 'Read the case' ), atlas_case_url( 'desejos-personalizados' ) ) ) : array() ),
     array(
         'Super Portistas',
         'superportistas.pt',
