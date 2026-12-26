@@ -86,4 +86,5 @@ return array(
             array( atlas_t( 'Uma base para as duas marcas', 'One base for both brands' ), atlas_t( 'O que melhorarmos no estúdio de uma loja chega à outra, sem trabalho a dobrar.', 'Whatever we improve in one store\'s studio reaches the other, without double the work.' ) ),
         ),
     ),
+    'cta'     => atlas_t( 'Vende pelas redes sociais e quer uma loja própria?', 'Selling on social media and want a store of your own?' ),
 );

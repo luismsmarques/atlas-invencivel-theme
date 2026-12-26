@@ -94,4 +94,5 @@ return array(
         ),
     ),
     'more'    => $atlas_app_case ? array( atlas_t( 'Ler também: o caso da app Super Portistas', 'Read also: the Super Portistas app case' ), $atlas_app_case ) : array(),
+    'cta'     => atlas_t( 'Tem um site que precisa de se atualizar sozinho?', 'Have a website that needs to update itself?' ),
 );

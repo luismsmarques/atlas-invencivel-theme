@@ -133,7 +133,7 @@ $frame = static function ( $url, $file, $alt, $eager = false ) use ( $img ) {
 
 <section class="ah-contact">
     <div class="ah-w cs2-cta">
-        <h2><?php atlas_te( 'Tem um catálogo ou um site por pôr em ordem?', 'Have a catalogue or a website to put in order?' ); ?></h2>
+        <h2><?php echo esc_html( ! empty( $c['cta'] ) ? $c['cta'] : atlas_t( 'Tem um catálogo ou um site por pôr em ordem?', 'Have a catalogue or a website to put in order?' ) ); ?></h2>
         <div class="ah-contact-btns">
             <a class="ah-btn ah-btn-blue" href="<?php echo esc_url( $call ); ?>"><?php atlas_te( 'Marcar uma primeira conversa', 'Book a first conversation' ); ?></a>
             <a class="ah-btn ah-btn-ghost" href="<?php echo esc_url( atlas_home_url( '/#analise' ) ); ?>"><?php atlas_te( 'Analisar o meu site grátis', 'Analyse my website for free' ); ?></a>

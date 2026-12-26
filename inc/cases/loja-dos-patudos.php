@@ -104,4 +104,5 @@ return array(
             array( atlas_t( 'O que aprendemos serve os clientes', 'What we learn serves clients' ), atlas_t( 'O estúdio, a ligação à produção e os agentes por área são hoje o que propomos a quem nos procura.', 'The studio, the link to production and the agents per area are now what we propose to those who come to us.' ) ),
         ),
     ),
+    'cta'     => atlas_t( 'Quer pôr a IA a trabalhar no seu negócio, sem perder o controlo?', 'Want to put AI to work in your business, without losing control?' ),
 );

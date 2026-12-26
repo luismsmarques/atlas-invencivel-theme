@@ -84,4 +84,5 @@ return array(
             array( atlas_t( 'Um motor reaproveitado', 'A reused engine' ), atlas_t( 'O que construímos para um site de futebol serve hoje mais do que um.', 'What we built for one football site now serves more than one.' ) ),
         ),
     ),
+    'cta'     => atlas_t( 'Tem dados que deviam estar a trabalhar por si?', 'Have data that should be working for you?' ),
 );
