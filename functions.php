@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define theme constants
-define( 'ATLAS_THEME_VERSION', '2.3.1' );
+define( 'ATLAS_THEME_VERSION', '2.4.0' );
 define( 'ATLAS_THEME_DIR', get_template_directory() );
 define( 'ATLAS_THEME_URI', get_template_directory_uri() );
 define( 'ATLAS_THEME_INC', ATLAS_THEME_DIR . '/inc' );
@@ -31,6 +31,7 @@ require_once ATLAS_THEME_INC . '/options-page.php';
 require_once ATLAS_THEME_INC . '/shortpixel-optimization.php';
 require_once ATLAS_THEME_INC . '/diagnostic.php';
 require_once ATLAS_THEME_INC . '/analysis.php';
+require_once ATLAS_THEME_INC . '/booking.php';
 
 /**
  * Theme Setup

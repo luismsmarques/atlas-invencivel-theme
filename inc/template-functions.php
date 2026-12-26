@@ -157,7 +157,14 @@ function atlas_render_mock( $img_url, $domain = '', $variant = '', $with_mark = 
  * @since 2.3.0
  */
 function atlas_is_light_view() {
-    return is_front_page() || is_home() || is_category() || is_singular( 'post' );
+    return is_front_page() || is_home() || is_category() || is_singular( 'post' ) || atlas_is_contact_page();
+}
+
+/**
+ * Página de contacto (modelo page-contact.php, em qualquer língua).
+ */
+function atlas_is_contact_page() {
+    return is_page_template( 'page-contact.php' ) || is_page( array( 'contacto', 'contact', 'contact-2', 'contactos' ) );
 }
 
 /**
