@@ -99,4 +99,5 @@ return array(
     ),
     'quote_option' => 'atlas_case_upandgo_quote',
     'quote_by'     => 'Up and Go Sup & Surf',
+    'cta'     => atlas_t( 'Quer ser encontrado no Google na sua zona?', 'Want to be found on Google in your area?' ),
 );

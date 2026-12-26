@@ -90,4 +90,5 @@ return array(
     ),
     'quote_option' => 'atlas_case_longboard_quote',
     'quote_by'     => 'Sérgio «Gaio» Rodrigues, Academia Longboard',
+    'cta'     => atlas_t( 'O seu negócio ainda não tem site?', 'Does your business not have a website yet?' ),
 );

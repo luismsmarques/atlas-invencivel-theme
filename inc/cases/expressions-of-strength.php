@@ -88,4 +88,5 @@ return array(
     ),
     'quote_option' => 'atlas_case_expressions_quote',
     'quote_by'     => 'Pedro Duarte, Expressions of Strength',
+    'cta'     => atlas_t( 'Precisa de um site no ar depressa e bem feito?', 'Need a website live quickly and done well?' ),
 );

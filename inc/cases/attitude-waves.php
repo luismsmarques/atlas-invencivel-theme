@@ -90,4 +90,5 @@ return array(
     ),
     'quote_option' => 'atlas_case_attitude_quote',
     'quote_by'     => 'Pedro Soares, Attitude Waves',
+    'cta'     => atlas_t( 'Tem um catálogo grande para pôr online?', 'Have a large catalogue to put online?' ),
 );

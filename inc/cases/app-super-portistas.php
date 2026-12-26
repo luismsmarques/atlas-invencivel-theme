@@ -93,4 +93,5 @@ return array(
         array( 'App Store', 'https://apps.apple.com/pt/app/super-portistas-adeptos/id6819623796' ),
         array( 'Google Play', 'https://play.google.com/store/apps/details?id=pt.superportistas.app' ),
     ),
+    'cta'     => atlas_t( 'Está a pensar numa app para o seu negócio?', 'Thinking about an app for your business?' ),
 );
