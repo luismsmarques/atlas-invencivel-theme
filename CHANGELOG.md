@@ -5,6 +5,14 @@ All notable changes to the Atlas Invencível WordPress theme will be documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.8.0
+
+- Aviso de cookies: o Google Analytics só carrega depois de aceitar.
+- Tipos de letra servidos do próprio site; Font Awesome retirado (não era usado).
+- Rodapé com ligações para privacidade, termos e cookies.
+- Limpeza diária de marcações com mais de 12 meses.
+- Fecho próprio em cada caso.
+
 ## 2.7.0
 
 - Casos dos negócios próprios: Loja dos Patudos, Super Portistas, app Super Portistas e É Golo.

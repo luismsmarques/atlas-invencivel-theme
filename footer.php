@@ -42,6 +42,12 @@ $atlas_footer_socials = array(
 
             <span class="footer-tagline">&copy; <?php echo esc_html( $atlas_year ); ?> &middot; <?php echo esc_html( $atlas_tagline ); ?></span>
 
+            <span class="footer-links">
+                <?php if ( atlas_legal_url( 'privacy' ) ) : ?><a href="<?php echo esc_url( atlas_legal_url( 'privacy' ) ); ?>"><?php atlas_te( 'Privacidade', 'Privacy' ); ?></a><?php endif; ?>
+                <?php if ( atlas_legal_url( 'terms' ) ) : ?><a href="<?php echo esc_url( atlas_legal_url( 'terms' ) ); ?>"><?php atlas_te( 'Termos', 'Terms' ); ?></a><?php endif; ?>
+                <?php if ( atlas_consent_tag_id() ) : ?><button type="button" data-consent-open><?php atlas_te( 'Cookies', 'Cookies' ); ?></button><?php endif; ?>
+            </span>
+
             <?php if ( $atlas_legal ) : ?>
                 <span class="footer-legal"><?php echo esc_html( $atlas_legal ); ?></span>
             <?php endif; ?>
