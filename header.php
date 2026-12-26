@@ -26,7 +26,7 @@ if ( ! $atlas_contact_url || $atlas_contact_url === atlas_home_url( '/' ) ) {
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
-    <?php // O charset segue no cabeçalho HTTP e é posto no topo do <head> pelo plugin de desempenho; repeti-lo aqui deixava caracteres soltos na página. ?>
+    <meta charset="<?php bloginfo( 'charset' ); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="profile" href="https://gmpg.org/xfn/11">
 
