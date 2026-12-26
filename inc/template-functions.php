@@ -157,7 +157,7 @@ function atlas_render_mock( $img_url, $domain = '', $variant = '', $with_mark = 
  * @since 2.3.0
  */
 function atlas_is_light_view() {
-    return is_front_page() || is_home() || is_category() || is_singular( 'post' ) || atlas_is_contact_page();
+    return is_front_page() || is_home() || is_category() || is_singular( 'post' ) || atlas_is_contact_page() || ( function_exists( 'atlas_case_current' ) && atlas_case_current() );
 }
 
 /**

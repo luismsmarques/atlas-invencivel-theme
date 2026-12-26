@@ -5,6 +5,12 @@ All notable changes to the Atlas Invencível WordPress theme will be documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.5.0
+
+- Casos de estudo na versão limpa: o projeto criado no WordPress dá o endereço e a língua; o conteúdo vem de `inc/cases/{slug}.php`.
+- Primeiro caso: Attitude Waves (tema feito de raiz e importação do catálogo), com capturas, formas de pensar e exemplos de instruções.
+- O cartão do caso na página inicial liga à página do caso quando o projeto está publicado.
+
 ## 2.4.0
 
 - Marcações próprias: a primeira conversa marca-se na página de contacto (dia, hora, dados), com confirmação por email, convite de calendário e ligação para cancelar.
