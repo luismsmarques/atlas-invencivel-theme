@@ -113,6 +113,8 @@
             post('atlas_booking_create', data).then(function (res) {
                 busy = false;
                 if (res && res.success) {
+                    chosen = null;
+                    pick.hidden = true;
                     form.hidden = true;
                     okBox.hidden = false;
                     okBox.querySelector('[data-bk-ok-when]').textContent = res.data.when || '';
