@@ -66,7 +66,7 @@ return array(
         'items' => array(
             array( atlas_t( 'A rapidez vem do conteúdo', 'Speed comes from content' ), atlas_t( 'O site ficou pronto no próprio dia porque não houve nada para decidir a meio. Não é o prazo normal de um site; é o que acontece quando o cliente chega preparado.', 'The site was ready the same day because there was nothing to decide halfway. It is not the normal timeline for a website; it is what happens when the client arrives prepared.' ) ),
             array( atlas_t( 'Respeitar o que o cliente escreveu', 'Respecting what the client wrote' ), atlas_t( 'O texto era dele e era bom. Não o reescrevemos para parecer nosso; arrumámo-lo para se ler bem num ecrã.', 'The copy was his and it was good. We did not rewrite it to sound like ours; we arranged it to read well on a screen.' ) ),
-            array( atlas_t( 'Do documento ao desenho, do desenho ao site', 'From document to design, from design to site' ), atlas_t( 'O documento foi para o Claude Design, que propôs o desenho. Aprovado o desenho, o Claude montou e publicou o site. Em cada passo, a decisão foi de uma pessoa.', 'The document went to Claude Design, which proposed the design. Once the design was approved, Claude built and published the site. At each step, the decision was a person\'s.' ) ),
+            array( atlas_t( 'Do documento ao desenho, do desenho ao site', 'From document to design, from design to site' ), atlas_t( 'O documento foi para o Claude Design, que propôs o desenho. A partir do desenho, o Claude montou e publicou o site.', 'The document went to Claude Design, which proposed the design. From the design, Claude built and published the site.' ) ),
             array( atlas_t( 'Um site para escolher clientes', 'A website to choose clients' ), atlas_t( 'Nem todos os sites querem mais contactos. Este quer os contactos certos, e por isso diz com clareza para quem não é.', 'Not every website wants more contacts. This one wants the right ones, so it says clearly who it is not for.' ) ),
         ),
     ),
@@ -82,7 +82,7 @@ return array(
     'result'  => array(
         'title' => atlas_t( 'O resultado', 'The result' ),
         'items' => array(
-            array( atlas_t( 'No ar no próprio dia', 'Live on the same day' ), atlas_t( 'Do pedido do cliente ao site publicado no domínio dele, sem rondas de correções.', 'From the client\'s request to the site published on his domain, with no rounds of corrections.' ) ),
+            array( atlas_t( 'No ar no próprio dia', 'Live on the same day' ), atlas_t( 'Do pedido do cliente ao site publicado no domínio dele.', 'From the client\'s request to the site published on his domain.' ) ),
             array( atlas_t( 'Um site que faz a primeira triagem', 'A website that does the first screening' ), atlas_t( 'Quem chega à candidatura já leu a filosofia, o processo e para quem é o coaching.', 'Anyone who reaches the application has already read the philosophy, the process and who the coaching is for.' ) ),
         ),
     ),
