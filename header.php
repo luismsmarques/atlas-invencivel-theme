@@ -58,16 +58,9 @@ if ( ! $atlas_contact_url || $atlas_contact_url === atlas_home_url( '/' ) ) {
 
             <nav id="site-navigation" class="primary-nav" role="navigation" aria-label="<?php esc_attr_e( 'Primary Navigation', 'atlas-theme' ); ?>">
                 <?php
-                wp_nav_menu( array(
-                    'theme_location' => 'primary',
-                    'menu_id'        => 'primary-menu',
-                    'menu_class'     => 'menu',
-                    'container'      => false,
-                    'fallback_cb'    => 'atlas_theme_fallback_menu',
-                    'walker'         => new Atlas_Theme_Walker_Nav_Menu(),
-                ) );
+                atlas_primary_nav( 'primary-menu' );
                 ?>
-                <a href="<?php echo esc_url( $atlas_contact_url ); ?>" class="nav-cta"><?php echo esc_html( function_exists( 'atlas_is_light_view' ) && atlas_is_light_view() ? atlas_t( 'Marcar conversa', 'Book a call' ) : atlas_t( './contacto', './contact' ) ); ?></a>
+                <a href="<?php echo esc_url( $atlas_contact_url ); ?>" class="nav-cta"><?php atlas_te( 'Marcar conversa', 'Book a call' ); ?></a>
                 <?php atlas_lang_switcher(); ?>
             </nav>
 
@@ -81,17 +74,10 @@ if ( ! $atlas_contact_url || $atlas_contact_url === atlas_home_url( '/' ) ) {
 
     <!-- Mobile Menu Overlay -->
     <div class="mobile-menu-overlay" id="mobile-menu-overlay">
-        <button class="mobile-menu-close" aria-label="<?php esc_attr_e( 'Close menu', 'atlas-theme' ); ?>"><?php echo esc_html( atlas_t( '[ fechar ]', '[ close ]' ) ); ?></button>
+        <button class="mobile-menu-close" aria-label="<?php esc_attr_e( 'Close menu', 'atlas-theme' ); ?>"><?php echo esc_html( atlas_t( 'Fechar', 'Close' ) ); ?></button>
         <nav class="mobile-menu-nav" aria-label="<?php esc_attr_e( 'Mobile Navigation', 'atlas-theme' ); ?>">
             <?php
-            wp_nav_menu( array(
-                'theme_location' => 'primary',
-                'menu_id'        => 'mobile-primary-menu',
-                'menu_class'     => 'menu',
-                'container'      => false,
-                'fallback_cb'    => 'atlas_theme_fallback_menu',
-                'walker'         => new Atlas_Theme_Walker_Nav_Menu(),
-            ) );
+            atlas_primary_nav( 'mobile-primary-menu' );
             ?>
         </nav>
         <div class="mobile-menu-social">

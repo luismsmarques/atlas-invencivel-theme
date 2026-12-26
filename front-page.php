@@ -33,7 +33,7 @@ if ( $atlas_privacy === atlas_home_url( '/' ) ) {
 $atlas_img        = get_template_directory_uri() . '/assets/images';
 $atlas_live       = function_exists( 'atlas_analise_enabled' ) && atlas_analise_enabled();
 $atlas_leme_url   = get_option( 'atlas_leme_url', 'https://leme.base44.app/' );
-$atlas_blog_url   = get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_for_posts' ) ) : '';
+$atlas_blog_url = function_exists( 'atlas_blog_url' ) ? atlas_blog_url() : '';
 $atlas_diag_state = isset( $_GET['diagnostico'] ) ? sanitize_key( wp_unslash( $_GET['diagnostico'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 /* ---------- Conteúdo ---------- */
