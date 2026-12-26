@@ -161,8 +161,8 @@ $atlas_also = array(
     array( 'ReadyCV', 'https://readycv.pro/', 'readycv.png' ),
     array( 'DoxKit', 'https://doxkit.net/', 'doxkit.png' ),
     array( 'ToS Summarizer', 'https://tos.atlasinvencivel.pt/', 'tos-summarizer.svg' ),
-    array( 'VibeSell', 'https://vibesell.atlasinvencivel.pt/', '' ),
-    array( 'Photo Creator', get_option( 'atlas_photo_creator_url', '' ), '' ),
+    array( 'VibeSell', 'https://vibesell.atlasinvencivel.pt/', 'vibesell.svg' ),
+    array( 'Photo Creator', get_option( 'atlas_photo_creator_url', 'https://photocreator.app/' ), 'photo-creator.svg' ),
 );
 
 $atlas_faq = array(
