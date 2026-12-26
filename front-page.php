@@ -69,6 +69,7 @@ $atlas_cases = array(
         'id'     => 'caso-longboard',
         'name'   => 'Academia Longboard',
         'url'    => 'academialongboard.com',
+        'case'   => 'academia-longboard',
         'image'  => 'academia-longboard.jpg',
         'kind'   => atlas_t( 'Academia de longboard · site', 'Longboard academy · website' ),
         'text'   => atlas_t( 'Uma academia em Vila do Conde que precisava de um sítio na internet para reunir a sua informação e receber novos contactos e inscrições.', 'An academy in Vila do Conde that needed a place online to gather its information and receive new contacts and sign-ups.' ),
@@ -442,7 +443,7 @@ $atlas_frame = static function ( $url, $file, $alt, $class = '' ) use ( $atlas_i
     <div class="ah-w ah-contact-in">
         <?php
         $atlas_photo = get_option( 'atlas_profile_image' );
-        $atlas_photo = $atlas_photo ? $atlas_photo : $atlas_img . '/luis-marques-profile1.jpeg';
+        $atlas_photo = $atlas_photo ? $atlas_photo : $atlas_img . '/luis-marques.jpg';
         ?>
         <img src="<?php echo esc_url( $atlas_photo ); ?>" alt="<?php echo esc_attr( atlas_t( 'Luís Marques, fundador da Atlas Invencível', 'Luís Marques, founder of Atlas Invencível' ) ); ?>" width="300" height="375" loading="lazy" decoding="async">
         <div>

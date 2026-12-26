@@ -5,6 +5,11 @@ All notable changes to the Atlas Invencível WordPress theme will be documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.5.1
+
+- Caso Academia Longboard.
+- Fotografia atual do Luís na página inicial, com fundo limpo.
+
 ## 2.5.0
 
 - Casos de estudo na versão limpa: o projeto criado no WordPress dá o endereço e a língua; o conteúdo vem de `inc/cases/{slug}.php`.

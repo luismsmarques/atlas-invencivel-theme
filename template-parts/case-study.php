@@ -67,7 +67,7 @@ $frame = static function ( $url, $file, $alt, $eager = false ) use ( $img ) {
 
 <?php foreach ( $c['blocks'] as $i => $b ) : ?>
 <section class="ah-sec<?php echo $i % 2 ? '' : ' ah-sec-alt'; ?>">
-    <div class="ah-w cs2-block<?php echo $i % 2 ? ' cs2-block-flip' : ''; ?>">
+    <div class="ah-w cs2-block<?php echo $i % 2 ? ' cs2-block-flip' : ''; ?><?php echo empty( $b['image'] ) ? ' cs2-block-solo' : ''; ?>">
         <div>
             <h2><?php echo esc_html( $b['title'] ); ?></h2>
             <p class="cs2-intro"><?php echo esc_html( $b['text'] ); ?></p>
@@ -75,7 +75,11 @@ $frame = static function ( $url, $file, $alt, $eager = false ) use ( $img ) {
                 <?php foreach ( $b['list'] as $li ) : ?><li><?php echo esc_html( $li ); ?></li><?php endforeach; ?>
             </ul>
         </div>
-        <?php $frame( $c['url'], $b['image'][0], $b['image'][1] ); ?>
+        <?php
+        if ( ! empty( $b['image'] ) ) {
+            $frame( $c['url'], $b['image'][0], $b['image'][1] );
+        }
+        ?>
     </div>
 </section>
 <?php endforeach; ?>

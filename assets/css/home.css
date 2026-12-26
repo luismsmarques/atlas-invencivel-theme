@@ -410,3 +410,4 @@ body.ah-light .nav-toggle .bar { background: var(--ah-ink); }
     .cs2-block-flip .ah-frame { order: 0; }
 }
 .cs2-cta { padding-top: 88px; padding-bottom: 88px; }
+.cs2-block-solo { grid-template-columns: minmax(0, 760px); }
