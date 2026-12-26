@@ -50,7 +50,8 @@ function atlas_analise_request( $method, $path, $payload = null ) {
     $body = null === $payload ? '' : wp_json_encode( $payload );
     $ts   = (string) time();
     $res  = wp_remote_request(
-        untrailingslashit( ATLAS_SEO_WORKER_URL ) . $path,
+        // O nginx do alojamento guarda GET em cache: cada leitura leva um endereço único.
+        untrailingslashit( ATLAS_SEO_WORKER_URL ) . $path . ( 'GET' === $method ? '?_=' . $ts . wp_rand( 100, 999 ) : '' ),
         array(
             'method'     => $method,
             'timeout'    => 20,

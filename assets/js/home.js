@@ -85,7 +85,7 @@
                     } else if (!res.success && d.code === 'dados') {
                         say(status, T.erro, 'erro'); button.disabled = false; card.removeAttribute('data-state');
                     } else {
-                        say(status, d.status === 'queued' ? T.queued : (d.stage || T.running), '');
+                        say(status, d.status === 'queued' ? T.queued : ((!en && d.stage) || T.running), '');
                         setTimeout(function () { poll(tries + 1); }, 3000);
                     }
                 })
