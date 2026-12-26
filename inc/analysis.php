@@ -114,7 +114,8 @@ function atlas_analise_public_summary( $summary ) {
             'title'    => atlas_analise_text( isset( $a['title'] ) ? $a['title'] : '' ),
             'severity' => sanitize_key( isset( $a['severity'] ) ? $a['severity'] : '' ),
             'label'    => atlas_analise_text( isset( $a['severity_label'] ) ? $a['severity_label'] : '' ),
-            'evidence' => atlas_analise_text( isset( $a['evidence'] ) ? $a['evidence'] : '' ),
+            // O que fazer, já na língua da página (a evidência do motor vem sempre em inglês).
+            'detail'   => atlas_analise_text( isset( $a['fix'] ) ? $a['fix'] : '' ),
         );
     }
     return array(

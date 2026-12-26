@@ -63,7 +63,7 @@
                 var row = el('div', 'ah-prob');
                 row.appendChild(el('em', 'sev-' + p.severity, p.label));
                 row.appendChild(el('strong', '', p.title));
-                if (p.evidence) { row.appendChild(el('span', '', p.evidence.slice(0, 160))); }
+                if (p.detail) { row.appendChild(el('span', '', p.detail)); }
                 list.appendChild(row);
             });
             var rest = r.total - r.top.length;
