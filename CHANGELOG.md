@@ -5,6 +5,12 @@ All notable changes to the Atlas Invencível WordPress theme will be documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.6.0
+
+- Todo o site na versão limpa: projetos antigos, páginas genéricas (privacidade, termos), 404 e pesquisa.
+- Menu principal do tema, igual em todas as páginas e traduzido (deixa de usar o menu do WordPress).
+- Página do blog com modelo próprio (`page-blog.php`).
+
 ## 2.5.4
 
 - Caso Desejos Personalizados; frase da página inicial corrigida (a marca vendia só pelo Facebook).

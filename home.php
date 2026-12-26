@@ -10,9 +10,11 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-get_header();
+if ( empty( $atlas_blog_embedded ) ) {
+    get_header();
+}
 
-$atlas_blog_url = get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_for_posts' ) ) : home_url( '/' );
+$atlas_blog_url = atlas_blog_url() ? atlas_blog_url() : atlas_home_url( '/' );
 $atlas_cats     = get_categories( array( 'hide_empty' => true ) );
 $atlas_current  = is_category() ? get_queried_object_id() : 0;
 $atlas_first    = ! is_paged();
@@ -22,7 +24,7 @@ $atlas_first    = ! is_paged();
 
 <section class="ah-blog">
     <div class="ah-w">
-        <h1><?php echo is_category() ? esc_html( single_cat_title( '', false ) ) : 'Blog'; ?></h1>
+        <h1><?php echo is_category() ? esc_html( single_cat_title( '', false ) ) : ( is_archive() ? esc_html( wp_strip_all_tags( get_the_archive_title() ) ) : 'Blog' ); ?></h1>
         <p class="ah-lead"><?php atlas_te( 'O que aprendemos a construir sites, lojas e automações para negócios pequenos.', 'What we learn building websites, stores and automation for small businesses.' ); ?></p>
 
         <?php if ( $atlas_cats ) : ?>
@@ -74,4 +76,6 @@ $atlas_first    = ! is_paged();
 </div>
 
 <?php
-get_footer();
+if ( empty( $atlas_blog_embedded ) ) {
+    get_footer();
+}

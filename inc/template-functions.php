@@ -12,6 +12,42 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Endereço da página do blog na língua ativa (página com o modelo page-blog.php), ou vazio.
+ */
+function atlas_blog_url() {
+    static $url = null;
+    if ( null !== $url ) {
+        return $url;
+    }
+    $pages = get_pages( array( 'meta_key' => '_wp_page_template', 'meta_value' => 'page-blog.php', 'number' => 1 ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+    $url   = $pages ? get_permalink( $pages[0]->ID ) : ( get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_for_posts' ) ) : '' );
+    return $url;
+}
+
+/**
+ * Menu principal do tema, igual em todas as páginas e traduzido.
+ *
+ * @param string $id Atributo id da lista.
+ */
+function atlas_primary_nav( $id ) {
+    $home  = atlas_home_url( '/' );
+    $items = array(
+        array( atlas_t( 'Serviços', 'Services' ), $home . '#servicos' ),
+        array( atlas_t( 'Trabalho', 'Work' ), $home . '#trabalho' ),
+        array( atlas_t( 'Método', 'Method' ), $home . '#metodo' ),
+        array( atlas_t( 'Analisar site', 'Analyse site' ), $home . '#analise' ),
+    );
+    if ( atlas_blog_url() ) {
+        $items[] = array( 'Blog', atlas_blog_url() );
+    }
+    echo '<ul id="' . esc_attr( $id ) . '" class="menu">';
+    foreach ( $items as $it ) {
+        echo '<li><a class="nav-link" href="' . esc_url( $it[1] ) . '">' . esc_html( $it[0] ) . '</a></li>';
+    }
+    echo '</ul>';
+}
+
+/**
  * Fallback menu for primary navigation
  */
 function atlas_theme_fallback_menu() {
@@ -157,7 +193,7 @@ function atlas_render_mock( $img_url, $domain = '', $variant = '', $with_mark = 
  * @since 2.3.0
  */
 function atlas_is_light_view() {
-    return is_front_page() || is_home() || is_category() || is_singular( 'post' ) || atlas_is_contact_page() || ( function_exists( 'atlas_case_current' ) && atlas_case_current() );
+    return ! is_page_template( 'page-brand-system.php' );
 }
 
 /**

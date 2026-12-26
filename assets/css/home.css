@@ -411,3 +411,18 @@ body.ah-light .nav-toggle .bar { background: var(--ah-ink); }
 }
 .cs2-cta { padding-top: 88px; padding-bottom: 88px; }
 .cs2-block-solo { grid-template-columns: minmax(0, 760px); }
+
+/* ---------- Projetos antigos, páginas genéricas, 404 e pesquisa ---------- */
+.cs2-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 56px; }
+.cs2-gallery .ah-frame img { display: block; }
+.cs2-prose ul, .cs2-prose ol { padding-left: 22px; margin: 0 0 20px; font-size: 18px; line-height: 1.6; color: var(--ah-ink); }
+.cs2-prose h3 { font: 600 22px/1.3 'Space Grotesk', sans-serif; margin: 28px 0 10px; color: var(--ah-ink); }
+.cs2-prose a { text-decoration: underline; }
+.ah-404-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+.ah-results { list-style: none; margin: 32px 0 0; padding: 0; }
+.ah-results li { padding: 24px 0; border-top: 1px solid var(--ah-line); }
+.ah .ah-results a { font: 600 22px/1.3 'Space Grotesk', sans-serif; color: var(--ah-ink); text-decoration: none; }
+.ah-results p { margin-top: 6px; color: var(--ah-dim); }
+.ah-prose ul, .ah-prose ol { padding-left: 24px; }
+.ah-prose li + li { margin-top: 0.4em; }
+@media (max-width: 900px) { .cs2-gallery { grid-template-columns: minmax(0, 1fr); } }
