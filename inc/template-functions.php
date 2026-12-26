@@ -221,3 +221,16 @@ function atlas_reading_time() {
     $minutes = max( 1, (int) ceil( str_word_count( wp_strip_all_tags( get_post_field( 'post_content', get_the_ID() ) ) ) / 200 ) );
     return sprintf( atlas_t( '%d min de leitura', '%d min read' ), $minutes );
 }
+
+/**
+ * Nome do autor nos artigos: quando o nome público da conta é igual ao nome de
+ * utilizador, mostra o nome definido em atlas_author_name (por omissão, Luís Marques).
+ */
+function atlas_author_display_name( $name ) {
+    $login = get_the_author_meta( 'user_login' );
+    if ( $name && $login && strtolower( $name ) === strtolower( $login ) ) {
+        return get_option( 'atlas_author_name', 'Luís Marques' );
+    }
+    return $name;
+}
+add_filter( 'the_author', 'atlas_author_display_name' );
