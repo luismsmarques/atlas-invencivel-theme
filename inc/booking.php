@@ -647,5 +647,43 @@ function atlas_booking_admin_page() {
     $f( 'note_en', 'Nota no email (inglês)', 'Como decorre a conversa.', 'area' );
     echo '</table>';
     submit_button();
-    echo '</form></div>';
+    echo '</form>';
+
+    // Próximas conversas, com a mesma ligação de cancelamento que seguiu no email do visitante.
+    $next = get_posts(
+        array(
+            'post_type'      => 'atlas_booking',
+            'post_status'    => 'private',
+            'posts_per_page' => 50,
+            'meta_key'       => '_atlas_start',
+            'orderby'        => 'meta_value_num',
+            'order'          => 'ASC',
+            'meta_query'     => array(
+                array(
+                    'key'     => '_atlas_start',
+                    'value'   => time(),
+                    'compare' => '>=',
+                    'type'    => 'NUMERIC',
+                ),
+            ),
+        )
+    );
+    echo '<h2>Próximas conversas</h2>';
+    if ( ! $next ) {
+        echo '<p>Não há conversas marcadas.</p>';
+    } else {
+        echo '<table class="widefat striped" style="max-width:900px"><thead><tr><th>Quando</th><th>Nome</th><th>Email</th><th></th></tr></thead><tbody>';
+        foreach ( $next as $b ) {
+            $link = add_query_arg( 'cancelar', get_post_meta( $b->ID, '_atlas_token', true ), atlas_booking_page_url() );
+            printf(
+                '<tr><td>%s</td><td>%s</td><td>%s</td><td><a class="atlas-bk-cancel" href="%s" target="_blank" rel="noopener">Abrir página de cancelamento</a></td></tr>',
+                esc_html( atlas_booking_when( (int) get_post_meta( $b->ID, '_atlas_start', true ), false ) ),
+                esc_html( get_post_meta( $b->ID, '_atlas_name', true ) ),
+                esc_html( get_post_meta( $b->ID, '_atlas_email', true ) ),
+                esc_url( $link )
+            );
+        }
+        echo '</tbody></table>';
+    }
+    echo '</div>';
 }
