@@ -118,12 +118,35 @@ function atlas_analise_public_summary( $summary ) {
             'detail'   => atlas_analise_text( isset( $a['fix'] ) ? $a['fix'] : '' ),
         );
     }
+    // Factos medidos, para a nota não esconder o que interessa nem prometer o que não mediu.
+    $mobile = null;
+    foreach ( ( isset( $summary['performance'] ) && is_array( $summary['performance'] ) ? $summary['performance'] : array() ) as $run ) {
+        if ( isset( $run['strategy'], $run['scores']['performance'] ) && 'mobile' === $run['strategy'] ) {
+            $mobile = (int) round( $run['scores']['performance'] );
+        }
+    }
+    $unmeasured = array();
+    foreach ( ( isset( $summary['categories'] ) && is_array( $summary['categories'] ) ? $summary['categories'] : array() ) as $cat ) {
+        if ( ! isset( $cat['score'] ) || null === $cat['score'] ) {
+            $unmeasured[] = atlas_analise_text( isset( $cat['name'] ) ? $cat['name'] : '' );
+        }
+    }
+    $serious = 0;
+    foreach ( $actions as $a ) {
+        if ( isset( $a['severity'] ) && in_array( $a['severity'], array( 'critical', 'high' ), true ) ) {
+            $serious++;
+        }
+    }
     return array(
-        'domain' => sanitize_text_field( isset( $summary['domain'] ) ? $summary['domain'] : '' ),
-        'score'  => isset( $summary['score'] ) ? (int) round( $summary['score'] ) : 0,
-        'grade'  => sanitize_text_field( isset( $summary['grade'] ) ? $summary['grade'] : '' ),
-        'total'  => count( $actions ),
-        'top'    => $top,
+        'domain'     => sanitize_text_field( isset( $summary['domain'] ) ? $summary['domain'] : '' ),
+        'score'      => isset( $summary['score'] ) ? (int) round( $summary['score'] ) : 0,
+        'grade'      => sanitize_text_field( isset( $summary['grade'] ) ? $summary['grade'] : '' ),
+        'total'      => count( $actions ),
+        'serious'    => $serious,
+        'mobile'     => $mobile,
+        'pages'      => isset( $summary['counts']['html_pages'] ) ? (int) $summary['counts']['html_pages'] : 0,
+        'unmeasured' => array_values( array_filter( $unmeasured ) ),
+        'top'        => $top,
     );
 }
 
@@ -250,14 +273,19 @@ function atlas_analise_report() {
         );
     }
     $list = implode( "\n\n", $lines );
+    $pub  = atlas_analise_public_summary( $s );
+    $facts = $en
+        ? sprintf( "Technical health: %s (%d/100)\nSpeed on mobile: %s\nPages read: %d\nNot measured in this analysis: %s\n\n", $grade, $score, null === $pub['mobile'] ? 'not measured' : $pub['mobile'] . '/100', $pub['pages'], $pub['unmeasured'] ? implode( ', ', $pub['unmeasured'] ) : '-' )
+        : sprintf( "Saúde técnica: %s (%d/100)\nVelocidade no telemóvel: %s\nPáginas lidas: %d\nNão medido nesta análise: %s\n\n", $grade, $score, null === $pub['mobile'] ? 'não medida' : $pub['mobile'] . '/100', $pub['pages'], $pub['unmeasured'] ? implode( ', ', $pub['unmeasured'] ) : '-' );
+    $list = $facts . $list;
     $sign = "\n\nLuís Marques\nAtlas Invencível\n" . home_url( '/' );
 
     if ( $en ) {
-        $subject = sprintf( 'Your website analysis: %s scored %s (%d/100)', $domain, $grade, $score );
+        $subject = sprintf( 'Your website analysis: %s, technical health %s (%d/100)', $domain, $grade, $score );
         $intro   = "Hello,\n\nHere is the full list from the free analysis of $domain. Within 24 hours we will also send you a short note with what we would fix first in your case.\n\n";
         $outro   = "\n\nIf you would rather talk it through, just reply to this email.";
     } else {
-        $subject = sprintf( 'A análise do seu site: %s teve nota %s (%d/100)', $domain, $grade, $score );
+        $subject = sprintf( 'A análise do seu site: %s, saúde técnica %s (%d/100)', $domain, $grade, $score );
         $intro   = "Olá,\n\nSegue a lista completa da análise gratuita ao $domain. Nas próximas 24 horas enviamos também uma nota curta com o que faríamos primeiro no seu caso.\n\n";
         $outro   = "\n\nSe preferir falar sobre isto, basta responder a este email.";
     }

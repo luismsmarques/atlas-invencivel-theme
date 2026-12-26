@@ -5,6 +5,13 @@ All notable changes to the Atlas Invencível WordPress theme will be documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.3.1
+
+- Análise: o resultado passa a chamar-se «saúde técnica», com a velocidade no telemóvel e as páginas lidas à vista, e diz o que não foi medido. Avisa quando leu poucas páginas e quando não há problemas graves.
+- Análise: detalhe de cada problema na língua da página; leituras de estado sem cache.
+- Projetos próprios: Super Portistas e É Golo separados, app do Super Portistas com ligações às lojas, captura do Leme e botão para a app.
+- «Também construímos» com logótipos e ligações (junta DoxKit e Photo Creator).
+
 ## 2.3.0
 
 - Página inicial na versão limpa: fundo branco, um só azul, capturas reais. Substitui a direção «Cartografia».
