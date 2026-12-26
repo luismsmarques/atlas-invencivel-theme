@@ -429,3 +429,9 @@ body.ah-light .nav-toggle .bar { background: var(--ah-ink); }
 .ah-contact img { object-position: center top; }
 .cs2 .ah-frame img { height: auto; }
 .cs2-links { margin-top: 40px !important; }
+.ah-prose figure.wp-block-table { margin-left: 0; margin-right: 0; overflow-x: auto; }
+.ah-prose table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.ah-prose th, .ah-prose td { padding: 12px 14px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--ah-line, #E3E6EB); }
+.ah-prose th { font-weight: 600; font-size: 13px; color: var(--ah-dim, #5A6170); border-bottom-color: var(--ah-line-strong, #C9CED6); }
+.ah-prose td:first-child { font-weight: 600; }
+@media (max-width: 640px) { .ah-prose table { min-width: 560px; } }
