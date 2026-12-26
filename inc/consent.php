@@ -133,3 +133,20 @@ add_action(
         }
     }
 );
+
+// Sem pré-ligações a domínios da Google antes do consentimento.
+add_filter(
+    'wp_resource_hints',
+    function ( $urls ) {
+        return array_values(
+            array_filter(
+                (array) $urls,
+                function ( $u ) {
+                    $href = is_array( $u ) ? ( isset( $u['href'] ) ? $u['href'] : '' ) : $u;
+                    return false === strpos( (string) $href, 'googletagmanager.com' ) && false === strpos( (string) $href, 'google-analytics.com' );
+                }
+            )
+        );
+    },
+    99
+);
