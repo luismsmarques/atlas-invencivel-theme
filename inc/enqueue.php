@@ -52,9 +52,11 @@ function atlas_theme_enqueue_assets() {
         wp_enqueue_style( 'atlas-theme-case-study', ATLAS_THEME_URI . '/assets/css/case-study.css', array('atlas-theme-main'), atlas_asset_ver( '/assets/css/case-study.css' ) );
     }
 
-    // Página inicial (direção "Cartografia"): estilos e formulário de diagnóstico
-    if ( is_front_page() ) {
+    // Versão limpa: página inicial e blog
+    if ( atlas_is_light_view() ) {
         wp_enqueue_style( 'atlas-theme-home', ATLAS_THEME_URI . '/assets/css/home.css', array('atlas-theme-main'), atlas_asset_ver( '/assets/css/home.css' ) );
+    }
+    if ( is_front_page() ) {
         wp_enqueue_script( 'atlas-theme-home', ATLAS_THEME_URI . '/assets/js/home.js', array('atlas-theme-main'), atlas_asset_ver( '/assets/js/home.js' ), true );
     }
 

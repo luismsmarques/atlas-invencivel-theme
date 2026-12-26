@@ -5,6 +5,15 @@ All notable changes to the Atlas Invencível WordPress theme will be documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.3.0
+
+- Página inicial na versão limpa: fundo branco, um só azul, capturas reais. Substitui a direção «Cartografia».
+- Duas ações com o mesmo peso: analisar o site grátis e marcar uma primeira conversa. O Leme entra como terceira porta.
+- Análise gratuita ligada ao motor Atlas SEO (`inc/analysis.php`): nota e três problemas na página, lista completa por email. Ativa só com `ATLAS_SEO_WORKER_URL` e `ATLAS_SEO_WORKER_SECRET` no `wp-config.php`; sem isso fica o pedido manual.
+- «Como trabalhamos» em tabela de quatro passos, com o que o cliente recebe em cada um.
+- Quatro casos de clientes e os projetos próprios com capturas.
+- Blog: listagem com temas e artigo em destaque (`home.php`, `category.php`), artigo (`single.php`) e últimos artigos na página inicial.
+
 ## [2.2.0] - 2026-12-14
 
 ### Added
