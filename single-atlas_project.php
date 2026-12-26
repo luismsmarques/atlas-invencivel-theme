@@ -10,6 +10,14 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+// Casos na versão limpa: conteúdo em inc/cases/{slug}.php.
+if ( function_exists( 'atlas_case_current' ) && atlas_case_current() ) {
+    get_header();
+    get_template_part( 'template-parts/case-study' );
+    get_footer();
+    return;
+}
+
 get_header();
 
 while ( have_posts() ) :

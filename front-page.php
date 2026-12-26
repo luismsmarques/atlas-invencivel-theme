@@ -58,11 +58,12 @@ $atlas_cases = array(
         'id'     => 'caso-attitude',
         'name'   => 'Attitude Waves',
         'url'    => 'attitudewaves.com',
+        'case'   => 'attitude-waves',
         'image'  => 'attitude-waves.jpg',
         'kind'   => atlas_t( 'Surf shop · loja Shopify', 'Surf shop · Shopify store' ),
         'text'   => atlas_t( 'Uma surf shop com produtos de cinco fornecedores, que agora vende online só o que tem stock real, verificado nos portais de cada um.', 'A surf shop carrying products from five suppliers, now selling online only what is really in stock, checked against each supplier portal.' ),
         'before' => atlas_t( 'antes: só loja física', 'before: physical shop only' ),
-        'metric' => atlas_t( '+350 produtos online', '350+ products online' ),
+        'metric' => atlas_t( '369 produtos online', '369 products online' ),
     ),
     array(
         'id'     => 'caso-longboard',
@@ -251,6 +252,10 @@ $atlas_frame = static function ( $url, $file, $alt, $class = '' ) use ( $atlas_i
                     <p class="ah-before"><?php echo esc_html( $c['before'] ); ?></p>
                     <?php if ( $c['metric'] ) : ?>
                         <p class="ah-metric"><?php echo esc_html( $c['metric'] ); ?></p>
+                    <?php endif; ?>
+                    <?php $atlas_case_link = ! empty( $c['case'] ) && function_exists( 'atlas_case_url' ) ? atlas_case_url( $c['case'] ) : ''; ?>
+                    <?php if ( $atlas_case_link ) : ?>
+                        <p class="ah-case-more"><a href="<?php echo esc_url( $atlas_case_link ); ?>"><?php atlas_te( 'Ler o caso completo', 'Read the full case' ); ?> &rarr;</a></p>
                     <?php endif; ?>
                 </div>
             </article>

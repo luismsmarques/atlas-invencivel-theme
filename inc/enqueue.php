@@ -48,7 +48,7 @@ function atlas_theme_enqueue_assets() {
     wp_enqueue_script( 'atlas-theme-contact', ATLAS_THEME_URI . '/assets/js/contact.js', array('jquery'), atlas_asset_ver( '/assets/js/contact.js' ), true );
 
     // Case study CSS - Load on single project pages
-    if ( is_singular( 'atlas_project' ) ) {
+    if ( is_singular( 'atlas_project' ) && ! ( function_exists( 'atlas_case_current' ) && atlas_case_current() ) ) {
         wp_enqueue_style( 'atlas-theme-case-study', ATLAS_THEME_URI . '/assets/css/case-study.css', array('atlas-theme-main'), atlas_asset_ver( '/assets/css/case-study.css' ) );
     }
 
