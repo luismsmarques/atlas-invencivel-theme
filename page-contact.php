@@ -1,10 +1,10 @@
 <?php
 /**
  * Template Name: Contact Page
- * The template for displaying the contact page — Atlas Invencível 2026
+ * Página de contacto: marcar a primeira conversa, escrever uma mensagem ou usar o email.
  *
  * @package AtlasTheme
- * @since 2.0.0
+ * @since 2.4.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -13,77 +13,107 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-$ai_email    = get_option( 'atlas_contact_email', 'lm@atlasinvencivel.pt' );
-$ai_location = get_option( 'atlas_contact_location', 'Porto, Portugal' );
-$ai_cf7_id   = get_option( 'atlas_cf7_id', '5d3b3ca' );
+$ac_email    = get_option( 'atlas_contact_email', get_option( 'admin_email' ) );
+$ac_location = get_option( 'atlas_contact_location', 'Porto, Portugal' );
+$ac_lang     = function_exists( 'atlas_lang' ) && 'en' === atlas_lang() ? 'en' : 'pt';
+$ac_self     = get_permalink();
+$ac_settings = atlas_booking_settings();
 
-$ai_socials = array(
-    'linkedin' => get_option( 'atlas_social_linkedin', 'https://www.linkedin.com/in/luismsmarques/' ),
-    'x'        => get_option( 'atlas_social_twitter', 'https://x.com/luismsmarques/' ),
-    'github'   => get_option( 'atlas_social_github', 'https://github.com/luismsmarques' ),
-);
+// Ligação de cancelamento vinda do email, e resultado do cancelamento.
+$ac_token  = isset( $_GET['cancelar'] ) ? sanitize_text_field( wp_unslash( $_GET['cancelar'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+$ac_done   = isset( $_GET['cancelada'] ) ? sanitize_key( wp_unslash( $_GET['cancelada'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+$ac_cancel = $ac_token ? atlas_booking_by_token( $ac_token ) : 0;
 ?>
 
-<section class="ai-contact-page">
+<div class="ah ac">
 
-    <header class="ai-page-header">
-        <div class="ai-page-label"><?php atlas_te( '// CONTACTO.exec', '// CONTACT.exec' ); ?></div>
-        <h1 class="ai-page-title"><?php atlas_te( 'Vamos construir algo invencível.', "Let's build something invincible." ); ?></h1>
-        <p class="ai-page-sub"><?php atlas_te( 'Tens um projeto em mente? Diz-me o que precisas — respondo em 24h.', 'Got a project in mind? Tell me what you need — I reply within 24h.' ); ?></p>
-    </header>
+<section class="ac-head">
+    <div class="ah-w">
+        <h1><?php atlas_te( 'Marque uma primeira conversa.', 'Book a first conversation.' ); ?></h1>
+        <p class="ah-lead"><?php echo esc_html( sprintf( atlas_t( '%d minutos, sem compromisso. Diz-nos o que precisa e, 24 horas depois, tem a proposta escrita.', '%d minutes, no commitment. You tell us what you need and, 24 hours later, you have the written proposal.' ), $ac_settings['duration'] ) ); ?></p>
+    </div>
+</section>
 
-    <div class="ai-contact-cols">
+<section class="ac-body">
+    <div class="ah-w ac-cols">
 
-        <!-- Form -->
-        <div class="ai-contact-form">
-            <div class="ai-code-bar"><span></span><span></span><span></span></div>
-            <div class="ai-contact-form-body">
-                <div class="ai-contact-form-head">// new_message.send()</div>
-                <?php
-                if ( function_exists( 'wpcf7_contact_form' ) ) {
-                    echo do_shortcode( '[contact-form-7 id="' . esc_attr( $ai_cf7_id ) . '" title="Contact"]' );
-                } else {
-                    ?>
-                    <p class="ai-contact-fallback">
-                        <?php atlas_te( 'O plugin Contact Form 7 é necessário para o formulário. Em alternativa, escreve diretamente:', 'The Contact Form 7 plugin is required for the form. Otherwise, write directly to:' ); ?>
-                        <a href="mailto:<?php echo esc_attr( $ai_email ); ?>"><?php echo esc_html( $ai_email ); ?></a>
-                    </p>
-                    <?php
-                }
-                ?>
+        <div class="ac-book">
+            <?php if ( $ac_token && $ac_cancel ) : ?>
+                <div class="ac-notice">
+                    <h2 class="ah-h3"><?php atlas_te( 'Cancelar esta conversa?', 'Cancel this conversation?' ); ?></h2>
+                    <p><?php echo esc_html( atlas_booking_when( (int) get_post_meta( $ac_cancel, '_atlas_start', true ), 'en' === $ac_lang ) ); ?></p>
+                    <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+                        <input type="hidden" name="action" value="atlas_booking_cancel">
+                        <input type="hidden" name="token" value="<?php echo esc_attr( $ac_token ); ?>">
+                        <input type="hidden" name="back" value="<?php echo esc_url( $ac_self ); ?>">
+                        <button class="ah-btn ah-btn-ink" type="submit"><?php atlas_te( 'Sim, cancelar', 'Yes, cancel' ); ?></button>
+                        <a class="ah-btn ah-btn-line" href="<?php echo esc_url( $ac_self ); ?>"><?php atlas_te( 'Manter', 'Keep it' ); ?></a>
+                    </form>
+                </div>
+            <?php elseif ( $ac_token ) : ?>
+                <p class="ac-notice"><?php atlas_te( 'Esta marcação já não existe. Pode escolher um novo horário abaixo.', 'This booking no longer exists. You can choose a new time below.' ); ?></p>
+            <?php elseif ( 'sim' === $ac_done ) : ?>
+                <p class="ac-notice"><?php atlas_te( 'Conversa cancelada. Pode escolher outro horário abaixo.', 'Conversation cancelled. You can choose another time below.' ); ?></p>
+            <?php endif; ?>
+
+            <div class="ac-widget" data-atlas-booking data-lang="<?php echo esc_attr( $ac_lang ); ?>">
+                <div class="ac-step" data-bk-step="pick">
+                    <h2 class="ah-h3"><?php atlas_te( '1. Escolha o dia', '1. Choose the day' ); ?></h2>
+                    <div class="ac-days" data-bk-days role="listbox" aria-label="<?php echo esc_attr( atlas_t( 'Dias disponíveis', 'Available days' ) ); ?>">
+                        <p class="ah-kind" data-bk-loading><?php atlas_te( 'A ver os horários livres…', 'Checking free times…' ); ?></p>
+                    </div>
+                    <h2 class="ah-h3 ac-h-times" data-bk-times-title hidden><?php atlas_te( '2. Escolha a hora', '2. Choose the time' ); ?> <span class="ah-kind"><?php echo esc_html( 'Europe/Lisbon' === $ac_settings['tz'] ? atlas_t( 'hora de Lisboa', 'Lisbon time' ) : $ac_settings['tz'] ); ?></span></h2>
+                    <div class="ac-times" data-bk-times></div>
+                </div>
+
+                <form class="ac-form" data-bk-form hidden novalidate>
+                    <h2 class="ah-h3"><?php atlas_te( '3. Os seus dados', '3. Your details' ); ?></h2>
+                    <p class="ac-chosen"><span data-bk-chosen></span> <button type="button" class="ac-link" data-bk-change><?php atlas_te( 'Mudar', 'Change' ); ?></button></p>
+                    <p class="ac-hp" aria-hidden="true"><label>Empresa <input type="text" name="empresa" tabindex="-1" autocomplete="off"></label></p>
+                    <label class="ac-field"><span><?php atlas_te( 'Nome', 'Name' ); ?></span><input type="text" name="name" autocomplete="name" required></label>
+                    <label class="ac-field"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+                    <label class="ac-field"><span><?php atlas_te( 'Telefone (opcional)', 'Phone (optional)' ); ?></span><input type="tel" name="phone" autocomplete="tel"></label>
+                    <label class="ac-field"><span><?php atlas_te( 'Site atual (opcional)', 'Current website (optional)' ); ?></span><input type="text" name="site" inputmode="url" autocomplete="url"></label>
+                    <label class="ac-field"><span><?php atlas_te( 'Sobre o que quer falar? (opcional)', 'What would you like to talk about? (optional)' ); ?></span><textarea name="topic" rows="3" maxlength="2000"></textarea></label>
+                    <button class="ah-btn ah-btn-blue" type="submit"><?php atlas_te( 'Confirmar marcação', 'Confirm booking' ); ?></button>
+                    <p class="ac-msg" data-bk-msg role="status" aria-live="polite"></p>
+                    <p class="ah-hint"><?php atlas_te( 'Usamos os seus dados só para esta conversa.', 'We use your details only for this conversation.' ); ?></p>
+                </form>
+
+                <div class="ac-ok" data-bk-ok hidden>
+                    <h2 class="ah-h3"><?php atlas_te( 'Está marcado.', 'You are booked.' ); ?></h2>
+                    <p data-bk-ok-when></p>
+                    <p class="ah-kind"><?php atlas_te( 'Enviámos a confirmação por email, com o convite de calendário e a ligação para cancelar.', 'We have sent the confirmation by email, with the calendar invitation and the link to cancel.' ); ?></p>
+                </div>
+
+                <p class="ac-empty" data-bk-empty hidden><?php atlas_te( 'Sem horários livres nos próximos dias. Escreva-nos e combinamos uma hora.', 'No free times in the coming days. Write to us and we will arrange a time.' ); ?></p>
             </div>
         </div>
 
-        <!-- Info -->
-        <aside class="ai-contact-info">
-            <div class="ai-contact-item">
-                <div class="k">EMAIL</div>
-                <a class="v" href="mailto:<?php echo esc_attr( $ai_email ); ?>"><?php echo esc_html( $ai_email ); ?></a>
-            </div>
-            <div class="ai-contact-item">
-                <div class="k"><?php atlas_te( 'LOCALIZAÇÃO', 'LOCATION' ); ?></div>
-                <div class="v"><?php echo esc_html( $ai_location ); ?></div>
-            </div>
-            <div class="ai-contact-item">
-                <div class="k"><?php atlas_te( 'REDES', 'SOCIAL' ); ?></div>
-                <div class="ai-contact-social">
-                    <?php
-                    foreach ( $ai_socials as $ai_label => $ai_url ) {
-                        if ( ! empty( $ai_url ) ) {
-                            echo '<a href="' . esc_url( $ai_url ) . '" target="_blank" rel="noopener">' . esc_html( $ai_label ) . '</a>';
-                        }
-                    }
-                    ?>
-                </div>
-            </div>
-            <div class="ai-contact-note">
-                <span class="prompt">$</span> <?php esc_html_e( 'helping people solve problems with code', 'atlas-theme' ); ?><span class="ai-caret"></span>
-            </div>
+        <aside class="ac-side">
+            <h2 class="ah-h3"><?php atlas_te( 'Prefere escrever?', 'Prefer to write?' ); ?></h2>
+            <p class="ah-kind"><?php atlas_te( 'Respondemos em 24 horas.', 'We reply within 24 hours.' ); ?></p>
+            <form class="ac-form" data-atlas-contact data-lang="<?php echo esc_attr( $ac_lang ); ?>" novalidate>
+                <p class="ac-hp" aria-hidden="true"><label>Empresa <input type="text" name="empresa" tabindex="-1" autocomplete="off"></label></p>
+                <label class="ac-field"><span><?php atlas_te( 'Nome', 'Name' ); ?></span><input type="text" name="name" autocomplete="name" required></label>
+                <label class="ac-field"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+                <label class="ac-field"><span><?php atlas_te( 'Mensagem', 'Message' ); ?></span><textarea name="message" rows="4" maxlength="4000" required></textarea></label>
+                <button class="ah-btn ah-btn-ink" type="submit"><?php atlas_te( 'Enviar mensagem', 'Send message' ); ?></button>
+                <p class="ac-msg" data-ct-msg role="status" aria-live="polite"></p>
+            </form>
+
+            <dl class="ac-direct">
+                <dt><?php atlas_te( 'Email direto', 'Direct email' ); ?></dt>
+                <dd><a href="<?php echo esc_url( 'mailto:' . $ac_email ); ?>"><?php echo esc_html( $ac_email ); ?></a></dd>
+                <dt><?php atlas_te( 'Onde estamos', 'Where we are' ); ?></dt>
+                <dd><?php echo esc_html( $ac_location ); ?></dd>
+            </dl>
         </aside>
 
     </div>
-
 </section>
+
+</div>
 
 <?php
 get_footer();
