@@ -427,3 +427,5 @@ body.ah-light .nav-toggle .bar { background: var(--ah-ink); }
 .ah-prose li + li { margin-top: 0.4em; }
 @media (max-width: 900px) { .cs2-gallery { grid-template-columns: minmax(0, 1fr); } }
 .ah-contact img { object-position: center top; }
+.cs2 .ah-frame img { height: auto; }
+.cs2-links { margin-top: 40px !important; }

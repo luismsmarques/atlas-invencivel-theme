@@ -18,7 +18,7 @@ $quote = ! empty( $c['quote_option'] ) ? trim( (string) get_option( $c['quote_op
 $frame = static function ( $url, $file, $alt, $eager = false ) use ( $img ) {
     printf(
         '<figure class="ah-frame"><div class="ah-frame-bar">%1$s</div><img src="%2$s" alt="%3$s" width="1240" height="775" %4$s decoding="async"></figure>',
-        esc_html( $url ),
+        esc_html( strtok( $url, '/' ) ),
         esc_url( $img . $file ),
         esc_attr( $alt ),
         $eager ? 'fetchpriority="high"' : 'loading="lazy"'
@@ -37,7 +37,7 @@ $frame = static function ( $url, $file, $alt, $eager = false ) use ( $img ) {
             <?php foreach ( $c['facts'] as $f ) : ?>
                 <div><dt><?php echo esc_html( $f[0] ); ?></dt><dd><?php echo esc_html( $f[1] ); ?></dd></div>
             <?php endforeach; ?>
-            <div><dt><?php atlas_te( 'Ver ao vivo', 'See it live' ); ?></dt><dd><a href="<?php echo esc_url( 'https://' . $c['url'] . '/' ); ?>" rel="noopener"><?php echo esc_html( $c['url'] ); ?> &rarr;</a></dd></div>
+            <div><dt><?php atlas_te( 'Ver ao vivo', 'See it live' ); ?></dt><dd><a href="<?php echo esc_url( 'https://' . $c['url'] . ( false === strpos( $c['url'], '/' ) ? '/' : '' ) ); ?>" rel="noopener"><?php echo esc_html( strtok( $c['url'], '/' ) ); ?> &rarr;</a></dd></div>
         </dl>
         <?php $frame( $c['url'], $c['cover'], sprintf( atlas_t( 'Página inicial de %s', '%s home page' ), $c['name'] ), true ); ?>
     </div>
@@ -115,6 +115,16 @@ $frame = static function ( $url, $file, $alt, $eager = false ) use ( $img ) {
                 <div><h3 class="ah-h3"><?php echo esc_html( $r[0] ); ?></h3><p><?php echo esc_html( $r[1] ); ?></p></div>
             <?php endforeach; ?>
         </div>
+        <?php if ( ! empty( $c['links'] ) ) : ?>
+            <p class="ah-own-links cs2-links">
+                <?php foreach ( $c['links'] as $l ) : ?>
+                    <a href="<?php echo esc_url( $l[1] ); ?>" rel="noopener"><?php echo esc_html( $l[0] ); ?> &rarr;</a>
+                <?php endforeach; ?>
+            </p>
+        <?php endif; ?>
+        <?php if ( ! empty( $c['more'] ) ) : ?>
+            <p class="ah-own-links cs2-links"><a href="<?php echo esc_url( $c['more'][1] ); ?>"><?php echo esc_html( $c['more'][0] ); ?> &rarr;</a></p>
+        <?php endif; ?>
         <?php if ( $quote ) : ?>
             <figure class="cs2-quote"><blockquote><?php echo esc_html( $quote ); ?></blockquote><figcaption><?php echo esc_html( $c['quote_by'] ); ?></figcaption></figure>
         <?php endif; ?>

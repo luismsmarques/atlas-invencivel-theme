@@ -127,21 +127,31 @@ $atlas_steps = array(
     ),
 );
 
+// Ligação «Ler o caso» de um projeto próprio, quando o caso está publicado.
+$atlas_case_link = static function ( $slug, $label = '' ) {
+    $url = function_exists( 'atlas_case_url' ) ? atlas_case_url( $slug ) : '';
+    return $url ? array( array( $label ? $label : atlas_t( 'Ler o caso', 'Read the case' ), $url ) ) : array();
+};
+
 // Projetos próprios: nome, endereço, captura, texto e ligações extra.
 $atlas_own = array(
-    array( 'Loja dos Patudos', 'lojadospatudos.com', 'loja-dos-patudos.jpg', atlas_t( 'Prendas com a foto do animal. Prova: um estúdio onde o cliente vê o produto antes de comprar, produção automática e uma operação gerida com agentes de IA.', 'Gifts with your pet\'s photo. Proof: a studio where the customer sees the product before buying, automated production and an operation run with AI agents.' ), array() ),
-    array( 'Desejos Personalizados', 'desejos-personalizados.pt', 'desejos-personalizados.jpg', atlas_t( 'Prendas com as fotos da família. Prova: uma marca que vendia só pelo Facebook relançada em loja própria, com a mesma tecnologia a servir duas marcas.', 'Gifts with family photos. Proof: a brand that sold only through Facebook relaunched in its own store, with the same technology serving two brands.' ), ( function_exists( 'atlas_case_url' ) && atlas_case_url( 'desejos-personalizados' ) ) ? array( array( atlas_t( 'Ler o caso', 'Read the case' ), atlas_case_url( 'desejos-personalizados' ) ) ) : array() ),
+    array( 'Loja dos Patudos', 'lojadospatudos.com', 'loja-dos-patudos.jpg', atlas_t( 'Prendas com a foto do animal. Prova: um estúdio onde o cliente vê o produto antes de comprar, produção automática e uma operação gerida com agentes de IA.', 'Gifts with your pet\'s photo. Proof: a studio where the customer sees the product before buying, automated production and an operation run with AI agents.' ), $atlas_case_link( 'loja-dos-patudos' ) ),
+    array( 'Desejos Personalizados', 'desejos-personalizados.pt', 'desejos-personalizados.jpg', atlas_t( 'Prendas com as fotos da família. Prova: uma marca que vendia só pelo Facebook relançada em loja própria, com a mesma tecnologia a servir duas marcas.', 'Gifts with family photos. Proof: a brand that sold only through Facebook relaunched in its own store, with the same technology serving two brands.' ), $atlas_case_link( 'desejos-personalizados' ) ),
     array(
         'Super Portistas',
         'superportistas.pt',
         'super-portistas.jpg',
         atlas_t( 'Site e app de adeptos. Prova: conteúdo publicado automaticamente com IA, um WordPress que aguenta os dias de jogo e uma app nas duas lojas.', 'Fan site and app. Proof: content published automatically with AI, a WordPress that holds up on match days and an app in both stores.' ),
-        array(
-            array( 'App Store', 'https://apps.apple.com/pt/app/super-portistas-adeptos/id6819623796' ),
-            array( 'Google Play', 'https://play.google.com/store/apps/details?id=pt.superportistas.app' ),
+        array_merge(
+            $atlas_case_link( 'super-portistas' ),
+            $atlas_case_link( 'app-super-portistas', atlas_t( 'Caso da app', 'App case' ) ),
+            array(
+                array( 'App Store', 'https://apps.apple.com/pt/app/super-portistas-adeptos/id6819623796' ),
+                array( 'Google Play', 'https://play.google.com/store/apps/details?id=pt.superportistas.app' ),
+            )
         ),
     ),
-    array( 'É Golo', 'egolo.pt', 'e-golo.jpg', atlas_t( 'Futebol português ao minuto. Prova: dados em tempo real, cartões para redes sociais gerados sozinhos e o mesmo motor a servir vários sites.', 'Portuguese football by the minute. Proof: real-time data, social cards generated on their own and the same engine serving several sites.' ), array() ),
+    array( 'É Golo', 'egolo.pt', 'e-golo.jpg', atlas_t( 'Futebol português ao minuto. Prova: dados em tempo real, cartões para redes sociais gerados sozinhos e o mesmo motor a servir vários sites.', 'Portuguese football by the minute. Proof: real-time data, social cards generated on their own and the same engine serving several sites.' ), $atlas_case_link( 'e-golo' ) ),
 );
 
 // «Também construímos»: nome, endereço e logótipo (em assets/images/logos; vazio mostra a inicial).
