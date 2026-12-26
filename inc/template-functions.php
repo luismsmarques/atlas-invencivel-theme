@@ -150,3 +150,31 @@ function atlas_render_mock( $img_url, $domain = '', $variant = '', $with_mark = 
     </figure>
     <?php
 }
+
+/**
+ * Páginas na versão limpa (fundo branco): página inicial e blog.
+ *
+ * @since 2.3.0
+ */
+function atlas_is_light_view() {
+    return is_front_page() || is_home() || is_category() || is_singular( 'post' );
+}
+
+/**
+ * Marca o body nas páginas da versão limpa.
+ */
+function atlas_light_body_class( $classes ) {
+    if ( atlas_is_light_view() ) {
+        $classes[] = 'ah-light';
+    }
+    return $classes;
+}
+add_filter( 'body_class', 'atlas_light_body_class' );
+
+/**
+ * Tempo de leitura do artigo atual, a 200 palavras por minuto.
+ */
+function atlas_reading_time() {
+    $minutes = max( 1, (int) ceil( str_word_count( wp_strip_all_tags( get_post_field( 'post_content', get_the_ID() ) ) ) / 200 ) );
+    return sprintf( atlas_t( '%d min de leitura', '%d min read' ), $minutes );
+}

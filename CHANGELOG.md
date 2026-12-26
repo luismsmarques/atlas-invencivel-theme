@@ -5,6 +5,28 @@ All notable changes to the Atlas Invencível WordPress theme will be documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.3.0
+
+- Página inicial na versão limpa: fundo branco, um só azul, capturas reais. Substitui a direção «Cartografia».
+- Duas ações com o mesmo peso: analisar o site grátis e marcar uma primeira conversa. O Leme entra como terceira porta.
+- Análise gratuita ligada ao motor Atlas SEO (`inc/analysis.php`): nota e três problemas na página, lista completa por email. Ativa só com `ATLAS_SEO_WORKER_URL` e `ATLAS_SEO_WORKER_SECRET` no `wp-config.php`; sem isso fica o pedido manual.
+- «Como trabalhamos» em tabela de quatro passos, com o que o cliente recebe em cada um.
+- Quatro casos de clientes e os projetos próprios com capturas.
+- Blog: listagem com temas e artigo em destaque (`home.php`, `category.php`), artigo (`single.php`) e últimos artigos na página inicial.
+
+## [2.2.0] - 2026-12-14
+
+### Added
+- Página inicial nova, direção "Cartografia" (clara), virada para PME: abertura com o mapa da rota, números, quatro paragens (conversa, diagnóstico, proposta, entrega), perguntas frequentes, quem está por trás e contacto. Bilingue PT/EN via `atlas_t()`.
+- `assets/css/home.css` e `assets/js/home.js`, carregados só na página inicial.
+- Pedido de diagnóstico gratuito em modo manual (`inc/diagnostic.php`): envia o site e o email do visitante para o email de contacto do tema, com nonce, campo-armadilha e limite de 3 pedidos por hora por IP. Funciona com e sem JavaScript.
+- Capturas dos três casos de clientes em `assets/images/cases/`.
+- Linha legal no rodapé (nome da empresa, NIF e morada), configurável pela opção `atlas_footer_legal`.
+
+### Changed
+- Na página inicial, o cabeçalho e o rodapé passam a claros através dos tokens redefinidos em `body.home`. As restantes páginas mantêm o tema escuro.
+- A página inicial deixou de listar os serviços e projetos a partir dos tipos de conteúdo; os casos de clientes estão definidos em `front-page.php`.
+
 ## [1.0.0] - 2025-01-27
 
 ### Added

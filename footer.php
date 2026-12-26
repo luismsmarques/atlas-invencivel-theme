@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $atlas_year = date( 'Y' );
 $atlas_tagline = get_option( 'atlas_footer_description', 'helping people solve problems with code' );
 $atlas_wordmark = get_option( 'atlas_footer_logo_text', 'ATLAS INVENCÍVEL' );
+$atlas_legal = get_option( 'atlas_footer_legal', 'Atlas Invencível, Lda · NIF 518707369 · Rua do Convento, 137, 4780-764 Santo Tirso' );
 
 $atlas_footer_socials = array(
     'linkedin' => get_option( 'atlas_social_linkedin', 'https://www.linkedin.com/in/luismsmarques/' ),
@@ -40,6 +41,10 @@ $atlas_footer_socials = array(
             </span>
 
             <span class="footer-tagline">&copy; <?php echo esc_html( $atlas_year ); ?> &middot; <?php echo esc_html( $atlas_tagline ); ?></span>
+
+            <?php if ( $atlas_legal ) : ?>
+                <span class="footer-legal"><?php echo esc_html( $atlas_legal ); ?></span>
+            <?php endif; ?>
         </div>
     </footer>
 </div><!-- #page -->

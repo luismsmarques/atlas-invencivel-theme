@@ -67,7 +67,7 @@ if ( ! $atlas_contact_url || $atlas_contact_url === atlas_home_url( '/' ) ) {
                     'walker'         => new Atlas_Theme_Walker_Nav_Menu(),
                 ) );
                 ?>
-                <a href="<?php echo esc_url( $atlas_contact_url ); ?>" class="nav-cta"><?php echo esc_html( atlas_t( './contacto', './contact' ) ); ?></a>
+                <a href="<?php echo esc_url( $atlas_contact_url ); ?>" class="nav-cta"><?php echo esc_html( function_exists( 'atlas_is_light_view' ) && atlas_is_light_view() ? atlas_t( 'Marcar conversa', 'Book a call' ) : atlas_t( './contacto', './contact' ) ); ?></a>
                 <?php atlas_lang_switcher(); ?>
             </nav>
 

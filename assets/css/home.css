@@ -1,0 +1,299 @@
+/* =========================================================
+   ATLAS INVENCÍVEL — versão limpa (página inicial e blog)
+   Carregado na página inicial e nas páginas do blog (inc/enqueue.php).
+   Página branca, texto quase preto, cinzas frios e um só azul.
+   Tudo vive sob .ah; cabeçalho e rodapé ficam claros através dos
+   tokens redefinidos em body.ah-light.
+   ========================================================= */
+
+body.ah-light {
+    --ai-bg-deep: #FFFFFF;
+    --ai-bg: #FFFFFF;
+    --ai-surface: #FFFFFF;
+    --ai-surface-2: #F4F6F8;
+    --ai-graphite: #F4F6F8;
+    --ai-line: #E3E7EC;
+    --ai-line-2: #E3E7EC;
+    --ai-line-3: #C5CCD6;
+    --ai-text: #0E1116;
+    --ai-text-dim: #5A6472;
+    --ai-text-muted: #5A6472;
+    --ai-text-faint: #5A6472;
+
+    --ah-ink: #0E1116;
+    --ah-dim: #5A6472;
+    --ah-line: #E3E7EC;
+    --ah-line-strong: #C5CCD6;
+    --ah-alt: #F4F6F8;
+    --ah-blue: #2D5BFF;
+    --ah-blue-hover: #1F45D6;
+    --ah-high: #C62828;
+    --ah-medium: #B45309;
+    --ah-low: #5A6472;
+    --ah-ok: #12805C;
+    background: #FFFFFF;
+    color: var(--ah-ink);
+}
+
+/* Cabeçalho e rodapé do tema, em claro e sem o estilo de terminal */
+body.ah-light .site-header { background: rgba(255, 255, 255, .94); border-bottom: 1px solid var(--ah-line); }
+body.ah-light .site-header .brand-name,
+body.ah-light .site-header .nav-link,
+body.ah-light .site-header .primary-nav a { font-family: 'IBM Plex Sans', system-ui, sans-serif; letter-spacing: 0; text-transform: none; font-size: 15px; font-weight: 500; color: var(--ah-dim); }
+body.ah-light .site-header .brand-name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 19px; color: var(--ah-ink); }
+body.ah-light .site-header .primary-nav a:hover { color: var(--ah-ink); }
+body.ah-light .site-header .primary-nav a::before,
+body.ah-light .site-header .primary-nav a::after { content: none; }
+body.ah-light .site-header .nav-cta,
+body.ah-light .site-header .nav-cta:hover { font-family: 'IBM Plex Sans', system-ui, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0; text-transform: none; background: transparent; color: var(--ah-ink) !important; border: 1px solid var(--ah-line-strong); border-radius: 6px; }
+body.ah-light .site-header .nav-cta:hover { border-color: var(--ah-ink); }
+body.ah-light .nav-toggle .bar { background: var(--ah-ink); }
+
+.ah {
+    background: #FFFFFF;
+    color: var(--ah-ink);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    overflow-x: clip;
+}
+.ah *, .ah *::before, .ah *::after { box-sizing: border-box; }
+.ah a { color: var(--ah-ink); }
+.ah a:hover { color: var(--ah-blue-hover); }
+.ah :focus-visible { outline: 2px solid var(--ah-blue); outline-offset: 3px; }
+.ah p { margin: 0; }
+.ah img { max-width: 100%; height: auto; display: block; }
+
+.ah-w { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+.ah-sec { padding: 128px 0; border-top: 1px solid var(--ah-line); }
+.ah-sec-first { border-top: 0; }
+.ah-sec-alt { background: var(--ah-alt); }
+
+.ah h1, .ah h2, .ah h3, .ah .ah-h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    color: var(--ah-ink);
+    margin: 0;
+    text-transform: none;
+    letter-spacing: -0.01em;
+}
+.ah h1 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1.05; letter-spacing: -0.02em; }
+.ah h2 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.15; margin-bottom: 16px; }
+.ah h3, .ah .ah-h3 { font-size: 22px; line-height: 1.3; }
+.ah .ah-lead { font-size: 20px; line-height: 1.5; color: var(--ah-dim); max-width: 640px; margin-bottom: 56px; }
+.ah-mono, .ah-before, .ah-metric, .ah-step-when { font-family: 'IBM Plex Mono', monospace; }
+.ah-kind { font-size: 14px; font-weight: 500; color: var(--ah-dim); }
+.ah-hint { font-size: 14px; font-weight: 500; color: var(--ah-dim); margin-top: 8px !important; }
+.ah-hint a { text-decoration: underline; }
+
+/* ---------- Botões e campo do endereço ---------- */
+.ah-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 56px; padding: 0 24px; border-radius: 6px; border: 1px solid transparent;
+    font: 600 17px/1.2 'IBM Plex Sans', system-ui, sans-serif; text-decoration: none; cursor: pointer; text-align: center;
+}
+.ah-btn-block { display: flex; width: 100%; }
+.ah .ah-btn-ink { background: var(--ah-ink); color: #FFFFFF; }
+.ah .ah-btn-ink:hover { background: #2A303A; color: #FFFFFF; }
+.ah .ah-btn-blue { background: var(--ah-blue); color: #FFFFFF; }
+.ah .ah-btn-blue:hover { background: var(--ah-blue-hover); color: #FFFFFF; }
+.ah .ah-btn-line { border-color: var(--ah-ink); background: transparent; color: var(--ah-ink); }
+.ah .ah-btn-line:hover { border-color: var(--ah-blue-hover); }
+.ah .ah-btn-ghost { border-color: #5A6472; color: #FFFFFF; background: transparent; }
+.ah .ah-btn-ghost:hover { border-color: #FFFFFF; color: #FFFFFF; }
+
+.ah-urlform { display: flex; border: 1px solid var(--ah-line-strong); border-radius: 6px; overflow: hidden; min-height: 56px; background: #FFFFFF; max-width: 520px; }
+.ah-urlform:focus-within { border-color: var(--ah-blue); }
+.ah-urlform input[type="text"], .ah-urlform input[type="email"] {
+    flex: 1; min-width: 0; border: 0; padding: 0 18px; background: #FFFFFF; color: var(--ah-ink);
+    font: 400 17px/1.2 'IBM Plex Sans', system-ui, sans-serif; outline-offset: -3px;
+}
+.ah-urlform button { border: 0; background: var(--ah-blue); color: #FFFFFF; padding: 0 24px; font: 600 17px/1.2 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer; }
+.ah-urlform button:hover { background: var(--ah-blue-hover); }
+.ah-urlform button[disabled] { opacity: .6; cursor: progress; }
+.ah-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ah-form-status { min-height: 24px; margin-top: 10px !important; font-size: 15px; font-weight: 500; color: var(--ah-dim); }
+.ah-form-status[data-state="ok"] { color: var(--ah-ok); }
+.ah-form-status[data-state="erro"] { color: var(--ah-high); }
+
+/* ---------- Moldura de navegador ---------- */
+.ah-frame { margin: 0; border: 1px solid var(--ah-line); border-radius: 10px; overflow: hidden; background: #FFFFFF; box-shadow: 0 24px 48px -24px rgba(14, 17, 22, .18); }
+.ah-frame-bar { height: 36px; display: flex; align-items: center; padding: 0 14px; background: var(--ah-alt); border-bottom: 1px solid var(--ah-line); font: 400 13px/1 'IBM Plex Mono', monospace; color: var(--ah-dim); }
+.ah-frame img { width: 100%; }
+
+/* ---------- Abertura ---------- */
+.ah-hero { border-top: 1px solid var(--ah-line); overflow: hidden; }
+.ah-hero-in { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding-top: 88px; padding-bottom: 104px; }
+.ah-hero-text { flex: 1 1 480px; min-width: 0; }
+.ah-hero .ah-lead { margin: 28px 0 40px; max-width: 540px; }
+.ah-actions { max-width: 520px; }
+.ah-or { display: flex; align-items: center; gap: 16px; margin: 20px 0; font-size: 14px; color: var(--ah-dim); }
+.ah-or::before, .ah-or::after { content: ""; flex: 1; height: 1px; background: var(--ah-line); }
+.ah-hint-leme { margin-top: 28px !important; font-weight: 400; }
+.ah-hero-shots { flex: 1 1 480px; min-width: 0; position: relative; padding-bottom: 72px; margin-right: -120px; }
+.ah-frame-small { position: absolute; left: -48px; bottom: 0; width: 52%; }
+
+/* ---------- Números ---------- */
+.ah-band { background: var(--ah-alt); border-top: 1px solid var(--ah-line); }
+.ah-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; padding-top: 48px; padding-bottom: 48px; }
+.ah-stats strong { display: block; font: 600 52px/1.1 'Space Grotesk', sans-serif; }
+.ah-stats span { font-size: 15px; color: var(--ah-dim); }
+
+/* ---------- O que precisa ---------- */
+.ah-needs a { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 24px 0; border-top: 1px solid var(--ah-line); text-decoration: none; }
+.ah-needs a:last-child { border-bottom: 1px solid var(--ah-line); }
+.ah-more { color: var(--ah-dim); font-size: 15px; white-space: nowrap; }
+.ah-needs a:hover .ah-more { color: var(--ah-blue-hover); }
+
+/* ---------- Casos ---------- */
+#trabalho .ah-lead { margin-bottom: 24px; }
+.ah-case { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; padding: 56px 0; border-top: 1px solid var(--ah-line); scroll-margin-top: 80px; }
+.ah-case:last-child { border-bottom: 1px solid var(--ah-line); }
+.ah-case-flip .ah-frame { order: 2; }
+.ah-case h3 { font-size: 28px; margin: 6px 0 14px; }
+.ah-case p { color: var(--ah-dim); }
+.ah-case .ah-before { font-size: 14px; margin-top: 24px; }
+.ah-case .ah-metric { font-size: 28px; line-height: 1.3; color: var(--ah-ink); }
+
+/* ---------- Como trabalhamos ---------- */
+.ah-steps { list-style: none; margin: 0; padding: 0; }
+.ah-steps li { display: grid; grid-template-columns: 88px minmax(0, 3fr) minmax(0, 4fr) minmax(0, 4fr); gap: 32px; padding: 36px 0; border-top: 1px solid var(--ah-line); align-items: start; }
+.ah-steps li:last-child { border-bottom: 1px solid var(--ah-line); }
+.ah-steps p { color: var(--ah-dim); }
+.ah-step-n { font: 600 40px/1 'Space Grotesk', sans-serif; }
+.ah-steps li:first-child .ah-step-n { color: var(--ah-blue); }
+.ah-steps .ah-step-when { font-size: 13px; margin-top: 6px; }
+.ah-step-doc { border: 1px solid var(--ah-line); border-radius: 10px; padding: 18px 20px; }
+.ah-step-doc span { display: block; font-size: 14px; font-weight: 500; color: var(--ah-dim); }
+.ah-step-doc strong { display: block; font-weight: 600; margin-top: 4px; }
+
+/* ---------- Análise ---------- */
+.ah-analise { display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start; scroll-margin-top: 80px; }
+.ah-analise-text { flex: 1 1 420px; min-width: 0; }
+.ah-analise .ah-lead { margin-bottom: 32px; }
+.ah-when { list-style: none; margin: 30px 0 0; padding: 0; }
+.ah-when li { display: flex; gap: 20px; padding: 18px 0; border-top: 1px solid var(--ah-line-strong); }
+.ah-when li:last-child { border-bottom: 1px solid var(--ah-line-strong); }
+.ah-when span { flex: none; width: 96px; font: 400 14px/1.9 'IBM Plex Mono', monospace; color: var(--ah-dim); }
+.ah-manual { max-width: 520px; display: grid; gap: 16px; }
+.ah-field { display: grid; gap: 6px; font-size: 15px; font-weight: 500; }
+.ah-field input { min-height: 56px; border: 1px solid var(--ah-line-strong); border-radius: 6px; padding: 0 18px; font: 400 17px/1.2 'IBM Plex Sans', system-ui, sans-serif; background: #FFFFFF; color: var(--ah-ink); }
+.ah-manual .ah-btn { justify-self: start; }
+
+.ah-result { flex: 1 1 380px; min-width: 0; background: #FFFFFF; border: 1px solid var(--ah-line); border-radius: 10px; padding: 28px; }
+.ah-result[data-state="loading"] [data-r-list], .ah-result[data-state="loading"] .ah-grade, .ah-result[data-state="loading"] [data-r-more] { opacity: .35; }
+.ah-result-top { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ah-dim); }
+.ah-result-top span:last-child { font-weight: 500; }
+.ah-grade { display: flex; align-items: baseline; gap: 16px; margin: 20px 0 14px; }
+.ah-grade strong { font: 600 72px/1 'Space Grotesk', sans-serif; color: var(--ah-blue); }
+.ah-grade span { font-size: 22px; }
+.ah-prob { padding: 14px 0; border-top: 1px solid var(--ah-line); }
+.ah-prob em { display: block; font-style: normal; font-size: 13px; font-weight: 600; color: var(--ah-low); }
+.ah-prob em.sev-high, .ah-prob em.sev-critical { color: var(--ah-high); }
+.ah-prob em.sev-medium { color: var(--ah-medium); }
+.ah-prob strong { display: block; font-weight: 600; }
+.ah-prob span { display: block; font-size: 15px; color: var(--ah-dim); overflow-wrap: anywhere; }
+.ah-result-more { padding-top: 16px; border-top: 1px solid var(--ah-line); font-size: 15px; color: var(--ah-dim); }
+.ah-report { margin-top: 20px; }
+.ah-report label { display: block; font-weight: 600; margin-bottom: 8px; }
+
+/* ---------- Projetos próprios ---------- */
+.ah-g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.ah-g3 .ah-h3 { margin-top: 20px; }
+.ah-g3 p { margin-top: 6px; color: var(--ah-dim); font-size: 16px; }
+.ah-leme { margin-top: 56px; border: 1px solid var(--ah-line); border-radius: 10px; padding: 48px; scroll-margin-top: 80px; }
+.ah-leme h3 { font-size: 32px; margin: 8px 0 14px; }
+.ah-leme p:not(.ah-kind) { color: var(--ah-dim); max-width: 560px; }
+.ah-leme .ah-btn { margin-top: 28px; }
+.ah-also { margin-top: 56px !important; padding-top: 24px; border-top: 1px solid var(--ah-line); display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: baseline; }
+.ah-also span { font-size: 14px; font-weight: 500; color: var(--ah-dim); }
+.ah-also b { font-weight: 400; }
+
+/* ---------- Perguntas ---------- */
+.ah-faq { display: flex; flex-wrap: wrap; gap: 56px; }
+.ah-faq > h2 { flex: 1 1 300px; min-width: 0; }
+.ah-faq > div { flex: 2 1 520px; min-width: 0; }
+.ah-q { padding: 24px 0; border-top: 1px solid var(--ah-line); }
+.ah-q:last-child { border-bottom: 1px solid var(--ah-line); }
+.ah-q h3 { font-size: 20px; }
+.ah-q p { margin-top: 8px; color: var(--ah-dim); }
+
+/* ---------- Blog (cartões, listagem e artigo) ---------- */
+.ah-sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 48px; }
+.ah-sec-head h2 { margin: 0; }
+.ah-sec-head a { font-weight: 600; text-decoration: underline; }
+.ah-card { display: block; text-decoration: none; }
+.ah-card-img { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--ah-alt); border-radius: 10px; overflow: hidden; }
+.ah-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.ah-card-cat { display: block; margin-top: 18px; font-size: 14px; font-weight: 500; color: var(--ah-blue); }
+.ah-card .ah-h3 { display: block; margin-top: 6px; }
+.ah-card-meta { display: block; margin-top: 10px; font: 400 13px/1.4 'IBM Plex Mono', monospace; color: var(--ah-dim); }
+
+.ah-blog { padding: 72px 0 96px; border-top: 1px solid var(--ah-line); }
+.ah-blog h1 { font-size: clamp(36px, 4.4vw, 56px); margin-bottom: 12px; }
+.ah-blog .ah-lead { margin-bottom: 32px; }
+.ah-filters { display: flex; flex-wrap: wrap; gap: 10px 28px; padding-bottom: 20px; border-bottom: 1px solid var(--ah-line); font-size: 15px; font-weight: 500; }
+.ah-filters a { color: var(--ah-dim); text-decoration: none; }
+.ah-filters a.is-current { color: var(--ah-ink); text-decoration: underline; text-underline-offset: 6px; }
+.ah-featured { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; padding: 56px 0; text-decoration: none; }
+.ah-featured p { color: var(--ah-dim); margin-top: 12px; }
+.ah-blog .ah-g3 { row-gap: 56px; padding-top: 56px; border-top: 1px solid var(--ah-line); }
+.ah-blog .navigation { margin-top: 56px; }
+.ah-empty { padding: 56px 0; color: var(--ah-dim); }
+
+.ah-article { padding: 72px 0 96px; border-top: 1px solid var(--ah-line); }
+.ah-article-in { max-width: 744px; margin: 0 auto; padding: 0 32px; }
+.ah-article h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; margin: 10px 0 16px; }
+.ah-article-feature { margin: 40px 0; border-radius: 10px; overflow: hidden; }
+.ah-prose { font-size: 19px; line-height: 1.7; }
+.ah-prose > * + * { margin-top: 1.2em; }
+.ah-prose h2 { font-size: 28px; margin-top: 2em; }
+.ah-prose h3 { font-size: 22px; margin-top: 1.6em; }
+.ah-prose a { text-decoration: underline; }
+.ah-prose img { border-radius: 10px; }
+.ah-prose blockquote { margin-left: 0; padding-left: 20px; border-left: 2px solid var(--ah-blue); color: var(--ah-dim); }
+.ah-prose pre { background: var(--ah-alt); padding: 20px; border-radius: 10px; overflow-x: auto; font: 400 15px/1.6 'IBM Plex Mono', monospace; }
+.ah-cta { background: var(--ah-alt); border-top: 1px solid var(--ah-line); padding: 72px 0; }
+.ah-cta .ah-w { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+.ah-cta h2 { margin: 0; max-width: 18ch; }
+.ah-cta div div { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* ---------- Contacto ---------- */
+.ah-contact { background: #0E1116; color: #FFFFFF; }
+.ah-contact-in { display: flex; flex-wrap: wrap; gap: 64px; align-items: center; padding-top: 112px; padding-bottom: 112px; }
+.ah-contact img { flex: 0 1 300px; width: 100%; max-width: 300px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; }
+.ah-contact-in > div { flex: 1 1 480px; min-width: 0; }
+.ah-contact h2 { color: #FFFFFF; font-size: clamp(30px, 3.8vw, 48px); }
+.ah-contact p { color: #C5CCD6; max-width: 560px; }
+.ah-contact .ah-lead { color: #C5CCD6; margin-bottom: 12px; }
+.ah-contact .ah-lead strong { color: #FFFFFF; }
+.ah-contact-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+.ah-contact .ah-hint { color: #C5CCD6; margin-top: 24px !important; font-size: 15px; font-weight: 400; }
+.ah-contact .ah-hint a { color: #FFFFFF; }
+
+/* ---------- Ecrãs pequenos ---------- */
+@media (max-width: 900px) {
+    .ah-w, .ah-article-in { padding: 0 20px; }
+    .ah-sec { padding: 72px 0; }
+    .ah-hero-in { padding-top: 56px; padding-bottom: 64px; }
+    .ah-hero-shots { margin-right: 0; padding-bottom: 48px; }
+    .ah-frame-small { left: auto; right: -8px; width: 56%; }
+    .ah-g3 { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .ah-case, .ah-featured { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 40px 0; }
+    .ah-case-flip .ah-frame { order: 0; }
+    .ah-steps li { grid-template-columns: 56px minmax(0, 1fr); gap: 12px 16px; }
+    .ah-steps li > :nth-child(n+3) { grid-column: 2; }
+    .ah-step-n { font-size: 32px; }
+    .ah-needs a { flex-direction: column; gap: 4px; }
+    .ah-leme { padding: 28px; }
+    .ah-contact-in { padding-top: 72px; padding-bottom: 72px; gap: 32px; }
+    .ah-stats strong { font-size: 40px; }
+}
+@media (max-width: 480px) {
+    .ah-urlform { flex-direction: column; }
+    .ah-urlform input[type="text"], .ah-urlform input[type="email"] { min-height: 54px; }
+    .ah-urlform button { min-height: 54px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .ah-btn, .ah-urlform button, .ah-needs a .ah-more { transition: background-color .15s, color .15s, border-color .15s; }
+}
