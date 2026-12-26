@@ -444,8 +444,10 @@ $atlas_frame = static function ( $url, $file, $alt, $class = '' ) use ( $atlas_i
 <section class="ah-contact" id="contacto">
     <div class="ah-w ah-contact-in">
         <?php
-        $atlas_photo = get_option( 'atlas_profile_image' );
-        $atlas_photo = $atlas_photo ? $atlas_photo : $atlas_img . '/luis-marques.jpg';
+        // A mesma fotografia do tema anterior: a imagem escolhida nas opções do tema (biblioteca de média).
+        $atlas_photo_id = get_option( 'atlas_about_image', get_option( 'atlas_hero_image' ) );
+        $atlas_photo    = $atlas_photo_id ? wp_get_attachment_image_url( $atlas_photo_id, 'large' ) : '';
+        $atlas_photo    = $atlas_photo ? $atlas_photo : $atlas_img . '/luis-marques.jpg';
         ?>
         <img src="<?php echo esc_url( $atlas_photo ); ?>" alt="<?php echo esc_attr( atlas_t( 'Luís Marques, fundador da Atlas Invencível', 'Luís Marques, founder of Atlas Invencível' ) ); ?>" width="300" height="375" loading="lazy" decoding="async">
         <div>
