@@ -90,11 +90,12 @@ $atlas_cases = array(
         'id'     => 'caso-upandgo',
         'name'   => 'Up and Go SUP',
         'url'    => 'upandgosup.com',
+        'case'   => 'up-and-go-sup',
         'image'  => 'up-and-go-sup.jpg',
         'kind'   => atlas_t( 'Escola de surf e stand up paddle · site e SEO', 'Surf and stand up paddle school · website and SEO' ),
         'text'   => atlas_t( 'Uma escola de surf e stand up paddle. Tratamos do site há um ano e estamos a trabalhar a sua presença no Google.', 'A surf and stand up paddle school. We have looked after the website for a year and are working on its presence on Google.' ),
         'before' => atlas_t( 'connosco há 1 ano', 'with us for 1 year' ),
-        'metric' => get_option( 'atlas_case_upandgo_metric', '' ),
+        'metric' => get_option( 'atlas_case_upandgo_metric', atlas_t( 'posição média 2,1 para «surf vila do conde»', 'average position 2.1 for "surf vila do conde"' ) ),
     ),
 );
 
