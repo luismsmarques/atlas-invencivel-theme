@@ -5,6 +5,10 @@ All notable changes to the Atlas Invencível WordPress theme will be documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.5.3
+
+- Caso Expressions of Strength.
+
 ## 2.5.2
 
 - Caso Up and Go SUP, com números do Search Console e dos pedidos pelo site.

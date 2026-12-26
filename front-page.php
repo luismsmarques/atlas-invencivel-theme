@@ -80,6 +80,7 @@ $atlas_cases = array(
         'id'     => 'caso-eos',
         'name'   => 'Expressions of Strength',
         'url'    => 'expressionsofstrength.com',
+        'case'   => 'expressions-of-strength',
         'image'  => 'expressions-of-strength.jpg',
         'kind'   => atlas_t( 'Coaching de força · site', 'Strength coaching · website' ),
         'text'   => atlas_t( 'Um treinador com o serviço, os preços e os textos definidos, mas sem um site para vender o seu coaching de força 1:1.', 'A coach with the service, pricing and copy defined, but no website to sell his 1:1 strength coaching.' ),
