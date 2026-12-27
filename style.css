@@ -497,3 +497,8 @@ p {
 .atlas-consent-btns button { flex: 1 1 140px; min-height: 42px; padding: 0 16px; border-radius: 6px; border: 1px solid #12141A; background: #FFFFFF; color: #12141A; font: inherit; font-weight: 600; cursor: pointer; }
 .atlas-consent-btns button:hover { background: #F3F5F8; }
 .atlas-consent-btns button:focus-visible, .footer-links button:focus-visible { outline: 2px solid #2D5BFF; outline-offset: 2px; }
+@media (max-width: 640px) {
+    .atlas-consent { left: 10px; right: 10px; bottom: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.4; }
+    .atlas-consent p { margin-bottom: 10px; }
+    .atlas-consent-btns button { min-height: 40px; flex-basis: 110px; }
+}
